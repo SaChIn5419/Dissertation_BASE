@@ -1,0 +1,23 @@
+================================================================================
+ROBUSTNESS TEST 1: VARIABLE EXCLUSION
+================================================================================
+
+DESIGN
+  Test: Remove entire asset classes and re-estimate QVAR
+  Quantile: τ = 0.05
+  Horizon: H = 20
+  Null: If TCI is driven by a single sector, removal collapses TCI.
+
+--------------------------------------------------------------------------------
+  Scenario                 Mean TCI       SD      Min      Max  Δ from Base       Δ%     T
+  ---------------------------------------------------------------------------
+  Baseline (K=43)             95.56     0.66    93.35    96.31         0.00     0.0%   380
+  No Energy (K=41)            91.39     1.61    88.61    96.30        -4.17    -4.4%   380
+  No Crypto (K=40)            91.40     1.60    88.62    96.24        -4.16    -4.4%   380
+  No Policy (K=38)            62.28     4.90    55.94    75.27       -33.28   -34.8%   380
+
+  INTERPRETATION:
+  - No Energy (K=41): TCI drops by 4.4%. Minimal impact — structure robust.
+  - No Crypto (K=40): TCI drops by 4.4%. Minimal impact — structure robust.
+  - No Policy (K=38): TCI drops by 34.8%. Meaningful contribution from this sector.
+================================================================================

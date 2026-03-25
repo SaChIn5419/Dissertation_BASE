@@ -1,0 +1,14 @@
+[package]
+name = "qvar_engine"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Polars for lightning-fast Parquet ingestion and columnar data handling
+polars = { version = "0.36.2", features = ["parquet", "lazy", "ndarray"] }
+
+# ndarray for our underlying mathematical matrix operations (Rust's NumPy)
+ndarray = "0.15.6"
+
+# Rayon to parallelize the rolling windows across all your CPU cores
+rayon = "1.8.1"

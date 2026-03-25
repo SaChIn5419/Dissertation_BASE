@@ -1,0 +1,18 @@
+============================================================
+SMALL-SYSTEM SANITY CHECK
+============================================================
+
+  Variables retained: K = 5 (EUA, Brent, EUR, VIX, GPR)
+  Variables excluded: 38
+  Quantile: τ = 0.05, Horizon: H = 20
+
+  Mean TCI (small system): 59.35%
+  Mean TCI (full system):  ~95.5%
+  Ratio: 62.1% of full-system TCI
+
+  INTERPRETATION:
+  The small-system TCI of 59.35% is substantially lower than the
+  full 43-variable TCI of 95.5%, indicating that the high TCI in the full
+  system is a genuine property of high-dimensional interdependence, not
+  an artifact of a few dominant variables.
+============================================================

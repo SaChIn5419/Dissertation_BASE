@@ -1,0 +1,55 @@
+================================================================================
+DIRECTIONAL SPILLOVER TABLE (τ = 0.05 GFEVD)
+================================================================================
+
+  Rank  Node       Out-Spill(%)    In-Spill(%)     Net(%)            Role
+  --------------------------------------------------------------------
+  1     EPU              115.41          96.25      19.16 NET TRANSMITTER
+  2     AUD              111.78          96.63      15.15 NET TRANSMITTER
+  3     PLN              110.19          96.66      13.53 NET TRANSMITTER
+  4     NOK              109.31          96.55      12.76 NET TRANSMITTER
+  5     HUF              108.37          96.61      11.76 NET TRANSMITTER
+  6     ZAR              107.92          96.51      11.41 NET TRANSMITTER
+  7     EUR              107.84          96.65      11.19 NET TRANSMITTER
+  8     CZK              107.77          96.60      11.17 NET TRANSMITTER
+  9     MXN              107.33          96.33      11.01 NET TRANSMITTER
+  10    SEK              106.80          96.51      10.29 NET TRANSMITTER
+  11    DKK              106.91          96.65      10.26 NET TRANSMITTER
+  12    NZD              106.34          96.48       9.86 NET TRANSMITTER
+  13    GPR              104.84          96.00       8.83 NET TRANSMITTER
+  14    GBP              104.43          96.38       8.05 NET TRANSMITTER
+  15    CAD              102.63          96.35       6.28 NET TRANSMITTER
+  16    CHF              102.57          96.37       6.20 NET TRANSMITTER
+  17    ILS              102.35          96.28       6.07 NET TRANSMITTER
+  18    INR              101.70          96.41       5.29 NET TRANSMITTER
+  19    SGD              101.11          96.57       4.54 NET TRANSMITTER
+  20    KRW              100.66          96.40       4.26 NET TRANSMITTER
+  21    Brent            100.22          95.97       4.25 NET TRANSMITTER
+  22    PHP               99.44          96.13       3.30 NET TRANSMITTER
+  23    COP               98.98          96.07       2.91 NET TRANSMITTER
+  24    CNY               99.13          96.25       2.88 NET TRANSMITTER
+  25    CLP               98.33          96.04       2.28 NET TRANSMITTER
+  26    BRL               97.88          96.13       1.76 NET TRANSMITTER
+  27    JPY               97.22          96.05       1.17 NET TRANSMITTER
+  28    ETH               96.74          95.86       0.89 NET TRANSMITTER
+  29    IDR               94.79          95.98      -1.19    NET RECEIVER
+  30    BTC               91.97          95.63      -3.66    NET RECEIVER
+  31    THB               92.23          96.10      -3.87    NET RECEIVER
+  32    HKD               91.04          95.63      -4.60    NET RECEIVER
+  33    EUA               89.16          95.66      -6.51    NET RECEIVER
+  34    PEN               88.88          95.67      -6.79    NET RECEIVER
+  35    NatGas            82.82          95.51     -12.69    NET RECEIVER
+  36    GCPU              81.54          95.30     -13.77    NET RECEIVER
+  37    TRY               78.68          95.59     -16.91    NET RECEIVER
+  38    TWD               78.65          95.56     -16.92    NET RECEIVER
+  39    MYR               75.41          95.74     -20.32    NET RECEIVER
+  40    VIX               72.08          94.43     -22.34    NET RECEIVER
+  41    SAR               71.21          94.89     -23.68    NET RECEIVER
+  42    ADA               70.39          94.54     -24.15    NET RECEIVER
+  43    CCI               58.42          97.53     -39.11    NET RECEIVER
+
+  System-wide mean Out-Spillover: 96.08%
+  System-wide mean In-Spillover: 96.08%
+  Number of net transmitters: 28
+  Number of net receivers: 15
+================================================================================

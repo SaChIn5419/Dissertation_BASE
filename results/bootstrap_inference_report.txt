@@ -1,0 +1,40 @@
+======================================================================
+MOVING BLOCK BOOTSTRAP INFERENCE REPORT
+======================================================================
+
+SPECIFICATION
+  Bootstrap replications: B = 2000
+  Block length: 10
+  Original sample size: T = 380
+  Method: Politis & Romano (1994) Moving Block Bootstrap
+  Confidence level: 95% (Percentile method)
+
+----------------------------------------------------------------------
+PRIMARY HYPOTHESIS TEST
+----------------------------------------------------------------------
+  H₀: TCI(τ=0.05) ≤ TCI(τ=0.50)  [No tail amplification]
+  H₁: TCI(τ=0.05) > TCI(τ=0.50)  [Tail amplification exists]
+
+  Observed Δ = 17.0796%
+  Bootstrap SE = 0.9209%
+  95% CI on Δ = [15.2435, 18.8416]
+  p-value = 0.000000
+  Cohen's d (effect size) = 18.55
+
+  VERDICT: REJECT H₀ at α = 0.001 (***)
+  Interpretation: Tail risk amplification is statistically confirmed.
+
+----------------------------------------------------------------------
+PARAMETER ESTIMATES
+----------------------------------------------------------------------
+  Metric                          Mean         SE   CI Lower   CI Upper
+  -----------------------------------------------------------------
+  TCI (τ=0.05)                 95.5532     0.0970    95.3503    95.7244
+  TCI (τ=0.50)                 78.4736     0.8654    76.8119    80.1815
+  Systemic Delta               17.0796     0.9209    15.2435    18.8416
+  EUA → South                  -0.2843     0.0110    -0.3070    -0.2643
+  EUR → South                   0.2401     0.0108     0.2192     0.2610
+
+  Note: CIs are bias-corrected percentile intervals.
+  Block length = 10 to preserve serial dependence in TCI.
+======================================================================

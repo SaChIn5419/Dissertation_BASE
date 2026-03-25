@@ -1,0 +1,31 @@
+======================================================================
+NEXUS vs. DIGITAL FRONTIER: INFERENCE REPORT
+======================================================================
+
+BLOC DEFINITIONS
+  Nexus Group: EUA, Brent, NatGas, VIX, GPR, EPU, GCPU, CCI
+  Digital Frontier: ADA, BTC, ETH
+
+----------------------------------------------------------------------
+STATIC SPILLOVER INTENSITY (τ=0.05 QVAR)
+----------------------------------------------------------------------
+  Nexus → Digital (Avg): 2.2634%
+  Digital → Nexus (Avg): 2.2686%
+  Net Nexus Transmission: -0.0052%
+
+  PAIRWISE INTERACTION MATRIX (Nexus → Digital)
+                   EUA     Brent    NatGas       VIX       GPR       EPU      GCPU       CCI
+  ADA             1.99      2.56      2.58      1.88      2.47      3.04      1.97      1.13
+  BTC             2.14      2.64      2.34      2.18      2.49      3.11      2.10      1.51
+  ETH             2.31      2.62      2.19      1.93      2.63      3.15      2.21      1.15
+
+  Difference Test (t-test): t=-0.0407, p=0.967701
+  Verdict: NON-SIGNIFICANT
+
+----------------------------------------------------------------------
+DYNAMIC CONNECTION (Rolling Correlation)
+----------------------------------------------------------------------
+  Mean Correlation: 0.0158
+  Standard Deviation: 0.0547
+  Min/Max: -0.1211 / 0.1592
+======================================================================

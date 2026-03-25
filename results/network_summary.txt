@@ -1,0 +1,13 @@
+==================================================
+GENERATING QUANTITATIVE NEXUS NETWORK MAP
+==================================================
+>> Final Quantitative Network Map Generated: results/directional_climate_network.png
+
+==================================================
+TOP 5 NODE TRANSMITTERS (OUTGOING)
+==================================================
+EPU: 115.41% Outgoing Spillover
+AUD: 111.78% Outgoing Spillover
+PLN: 110.19% Outgoing Spillover
+NOK: 109.31% Outgoing Spillover
+HUF: 108.37% Outgoing Spillover

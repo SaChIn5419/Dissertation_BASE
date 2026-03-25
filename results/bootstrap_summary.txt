@@ -1,0 +1,26 @@
+==================================================
+INITIALIZING MOVING BLOCK BOOTSTRAP (2,000 REPS)
+==================================================
+Running 2,000 iterations...
+
+>> Tail TCI (0.05): 95.55% | 95% CI: [95.34, 95.74]
+>> Base TCI (0.50): 78.47% | 95% CI: [76.84, 80.12]
+>> Systemic Delta: 17.08% | 95% CI: [15.31, 18.84]
+>> Formal H0 Test:  TCI_tail > TCI_base | Bootstrap p-value: 0.0000
+>> Net EUA -> South: -0.28% | 95% CI: [-0.31, -0.26]
+>> Net EUR -> South: 0.24% | 95% CI: [-0.31, -0.26]
+
+>> Successfully saved: results/bootstrap_validation.png
+==================================================
+INITIALIZING MOVING BLOCK BOOTSTRAP (2,000 REPS)
+==================================================
+Running 2,000 iterations...
+
+>> Tail TCI (0.05): 95.55% | 95% CI: [95.34, 95.74]
+>> Base TCI (0.50): 78.47% | 95% CI: [76.84, 80.12]
+>> Systemic Delta: 17.08% | 95% CI: [15.31, 18.84]
+>> Formal H0 Test:  TCI_tail > TCI_base | Bootstrap p-value: 0.0000
+>> Net EUA -> South: -0.28% | 95% CI: [-0.31, -0.26]
+>> Net EUR -> South: 0.24% | 95% CI: [-0.31, -0.26]
+
+>> Successfully saved: results/bootstrap_validation.png

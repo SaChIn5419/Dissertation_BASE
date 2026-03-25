@@ -1,0 +1,38 @@
+================================================================================
+DIGITAL ENERGY HYPOTHESIS: PoW vs PoS TRANSMISSION
+================================================================================
+
+SPECIFICATION
+  Test: Mann-Whitney U Test (Non-parametric difference in distributions)
+  PoW (Proof of Work): Bitcoin (BTC)
+  PoS (Proof of Stake): Ethereum (ETH), Cardano (ADA)
+  Receivers: Global South (19 nodes)
+  Metric: Extracted Outward Directional Spillover from τ=0.05 Network
+
+--------------------------------------------------------------------------------
+  Group        N Returns        Mean Spillover (%)
+--------------------------------------------------------------------------------
+  PoW (BTC)    19                             0.02
+  PoS (ETH)    19                             0.02
+  PoS (ADA)    19                             0.02
+  PoS (All)    38                             0.02
+
+--------------------------------------------------------------------------------
+NULL HYPOTHESIS
+--------------------------------------------------------------------------------
+  H₀: Transmission intensity to the Global South is identical for PoW and PoS assets.
+  H₁: Transmission intensity differs based on underlying consensus mechanism.
+
+  U-statistic (Mann-Whitney) = 465.00, p-value = 0.0798
+  H-statistic (Kruskal-Wallis) = 39.35, p-value = 0.0000
+
+  PAIRWISE MANN-WHITNEY TESTS (Uncorrected):
+  - BTC vs ETH: p-value = 0.0286
+  - BTC vs ADA: p-value = 0.0000
+  - ETH vs ADA: p-value = 0.0000
+
+  VERDICT: FAIL TO REJECT H₀ at α = 0.05 (MW BTC vs PoS).
+
+  Effect Size (Mean Difference): +0.00 percentage points
+  INTERPRETATION: The binary PoW-vs-PoS comparison is non-significant. Kruskal-Wallis strongly rejects homogeneity because of pairwise variance between assets, implying traits aside from consensus mechanism govern transmission intensity.
+================================================================================

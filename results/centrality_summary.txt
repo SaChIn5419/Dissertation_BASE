@@ -1,0 +1,8 @@
+==================================================
+CENTRALITY AUDIT & BLOC-TO-BLOC HEATMAP
+==================================================
+>> Saved: results/trilemma_crossfire_heatmap.png
+
+Auditing Centrality (PageRank vs. Out-Strength)...
+>> Centrality Rank Correlation (PageRank / Out-Strength): 0.4579 (p=0.0020)
+>> Saved: results/pagerank_apex_predators.png

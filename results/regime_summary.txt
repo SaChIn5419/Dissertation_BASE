@@ -1,0 +1,38 @@
+==================================================
+RE-ESTIMATING MARKOV-SWITCHING (TAIL ASYMMETRY)
+==================================================
+Fitting the 2-State Estimator on Tail Asymmetry...
+                        Markov Switching Model Results                        
+==============================================================================
+Dep. Variable:         Tail_Asymmetry   No. Observations:                  380
+Model:               MarkovRegression   Log Likelihood               -1084.721
+Date:                Tue, 17 Mar 2026   AIC                           2181.443
+Time:                        16:11:37   BIC                           2205.084
+Sample:                    10-26-2018   HQIC                          2190.823
+                         - 01-30-2026                                         
+Covariance Type:               approx                                         
+                             Regime 0 parameters                              
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          4.7964      0.120     39.941      0.000       4.561       5.032
+sigma2         0.4696      0.118      3.985      0.000       0.239       0.701
+                             Regime 1 parameters                              
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         18.2800      0.263     69.598      0.000      17.765      18.795
+sigma2        23.9142      1.818     13.157      0.000      20.352      27.477
+                         Regime transition parameters                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+p[0->0]        0.9927      0.012     84.359      0.000       0.970       1.016
+p[1->0]        0.0022      0.002      0.933      0.351      -0.002       0.007
+==============================================================================
+
+Warnings:
+[1] Covariance matrix calculated using numerical (complex-step) differentiation.
+
+>> Regime 1 identified as CRISIS Regime (Mean Asymmetry: 18.28)
+>> Successfully saved storytelling-tier Markov regime analysis.

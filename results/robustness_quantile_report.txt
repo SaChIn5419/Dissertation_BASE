@@ -1,0 +1,28 @@
+================================================================================
+ROBUSTNESS TEST 3: QUANTILE SENSITIVITY
+================================================================================
+
+DESIGN
+  Test: Vary quantile τ and re-estimate TCI
+  Horizon: H = 20
+  Quantiles tested: [0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99]
+  Hypothesis: Systemic risk is convex/U-shaped across quantiles (tail amplification)
+
+--------------------------------------------------------------------------------
+       τ   Mean TCI       SD      Min      Max     T
+  --------------------------------------------------
+    0.01      97.03     0.11    96.66    97.24   380
+    0.05      95.56     0.66    93.35    96.31   380
+    0.10      93.04     1.25    89.36    95.00   380
+    0.25      83.98     3.42    77.07    94.98   380
+    0.50      78.45     5.69    64.04    91.42   380
+    0.75      83.45     3.69    75.41    94.98   380
+    0.90      93.22     1.35    88.99    96.03   380
+    0.95      95.79     1.10    93.19    97.59   380
+    0.99      97.62     0.13    97.06    97.67   380
+
+  U-Shape check: CONFIRMED ✔
+  Lower tail amplification (τ=0.05 vs τ=0.50): Δ = 17.11 percentage points
+  Upper tail amplification (τ=0.95 vs τ=0.50): Δ = 17.34 percentage points
+  INTERPRETATION: Systemic risk is strongly U-shaped, indicating both extreme market crashes and booms drive total structural alignment.
+================================================================================

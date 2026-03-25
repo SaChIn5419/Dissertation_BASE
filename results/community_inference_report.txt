@@ -1,0 +1,50 @@
+======================================================================
+COMMUNITY DETECTION INFERENCE REPORT
+======================================================================
+
+SPECIFICATION
+  Algorithm: Louvain (modularity optimization)
+  Network: Undirected, weighted (mutual spillovers, top 10%)
+  Nodes: K = 43
+  Edge threshold: 90th percentile of mutual spillovers
+  Communities detected: 14
+
+----------------------------------------------------------------------
+STABILITY ANALYSIS (Weight Jitter)
+----------------------------------------------------------------------
+  Perturbation: ε ~ N(0, 0.05) applied to edge weights
+  Replications: 50
+  Mean NMI (jitter): 0.7034
+  NMI Std Dev: 0.0561
+  NMI Range: [0.5902, 0.8205]
+
+----------------------------------------------------------------------
+SIGNIFICANCE TEST (Permutation)
+----------------------------------------------------------------------
+  H₀: Community structure = random (NMI from permuted labels)
+  H₁: Community structure is non-random
+  Permutation replications: 200
+  Observed NMI: 0.7034
+  Null distribution mean: 0.4212
+  Null distribution max: 0.5213
+  Permutation p-value: 0.000000
+  VERDICT: REJECT H₀ (***). Communities are significantly non-random.
+
+----------------------------------------------------------------------
+DETECTED COMMUNITIES
+----------------------------------------------------------------------
+  Community 1 (1 nodes): BRL
+  Community 2 (8 nodes): AUD, CAD, COP, KRW, MXN, NZD, PEN, ZAR
+  Community 3 (1 nodes): CCI
+  Community 4 (1 nodes): CLP
+  Community 5 (1 nodes): CNY
+  Community 6 (11 nodes): CHF, CZK, DKK, EUR, GBP, HUF, NOK, PLN, SEK, SGD, THB
+  Community 7 (13 nodes): ADA, BTC, Brent, EPU, ETH, EUA, GCPU, GPR, HKD, IDR, INR, JPY, VIX
+  Community 8 (1 nodes): ILS
+  Community 9 (1 nodes): MYR
+  Community 10 (1 nodes): NatGas
+  Community 11 (1 nodes): PHP
+  Community 12 (1 nodes): SAR
+  Community 13 (1 nodes): TRY
+  Community 14 (1 nodes): TWD
+======================================================================

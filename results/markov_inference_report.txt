@@ -1,0 +1,52 @@
+======================================================================
+MARKOV REGIME-SWITCHING INFERENCE REPORT
+======================================================================
+
+SPECIFICATION
+  Dependent variable: Tail Asymmetry (TCI₀.₀₅ − TCI₀.₅₀)
+  Model: Hamilton (1989) 2-State Markov-Switching
+  Switching components: Intercept + Variance
+  Sample size: T = 380
+  Optimization: EM + search_reps=50
+
+----------------------------------------------------------------------
+MODEL SELECTION
+----------------------------------------------------------------------
+  Log-Likelihood: -1084.7213
+  AIC: 2181.4426
+  BIC: 2205.0836
+  HQIC: 2190.8234
+  Parameters: 6
+
+----------------------------------------------------------------------
+REGIME PARAMETERS
+----------------------------------------------------------------------
+  Parameter                Estimate    Std Error     z-stat    p-value   Sig
+  ----------------------------------------------------------------------
+  p[0->0]                    0.9927       0.0118    84.3591     0.0000   ***
+  p[1->0]                    0.0022       0.0024     0.9327     0.3510      
+  const[0]                   4.7964       0.1201    39.9410     0.0000   ***
+  const[1]                  18.2800       0.2627    69.5982     0.0000   ***
+  sigma2[0]                  0.4696       0.1179     3.9846     0.0001   ***
+  sigma2[1]                 23.9142       1.8176    13.1573     0.0000   ***
+
+----------------------------------------------------------------------
+TRANSITION MATRIX
+----------------------------------------------------------------------
+  From \ To                Regime 0     Regime 1
+  ---------------------------------------------
+  Regime 0                   0.9927       0.0073
+  Regime 1                   0.0022       0.9978
+
+  Expected duration in Crisis regime: 452.6 windows
+  Expected duration in Tranquil regime: 137.8 windows
+
+----------------------------------------------------------------------
+REGIME CLASSIFICATION
+----------------------------------------------------------------------
+  Crisis regime (higher mean): Regime 1
+  Crisis mean asymmetry: 18.2800
+  Tranquil mean asymmetry: 4.7964
+  Windows classified as Crisis (P ≥ 0.5): 347 (91.3%)
+  Windows classified as Tranquil (P < 0.5): 33 (8.7%)
+======================================================================

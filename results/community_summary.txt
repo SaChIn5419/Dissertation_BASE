@@ -1,0 +1,12 @@
+==================================================
+STRUCTURAL TRILEMMA: COMMUNITY STABILITY ANALYSIS
+==================================================
+Running Stability Audit (50 reps with 5% edge jitter)...
+>> Normalized Mutual Information (NMI): 0.7120
+>> Saved: results/louvain_unbiased_trilemma.png
+==================================================
+STRUCTURAL TRILEMMA: COMMUNITY STABILITY ANALYSIS
+==================================================
+Running Stability Audit (50 reps with 5% edge jitter)...
+>> Normalized Mutual Information (NMI): 0.7141
+>> Saved: results/louvain_unbiased_trilemma.png

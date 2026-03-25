@@ -1,0 +1,39 @@
+================================================================================
+GREEN WEDGE QUANTIFICATION: PANEL REGRESSION
+================================================================================
+
+Dependent variable: Incoming directional spillover (%)
+Observations: 43
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               incoming   R-squared:                       0.128
+Model:                            OLS   Adj. R-squared:                  0.061
+Method:                 Least Squares   F-statistic:                     1.916
+Date:                Sat, 21 Mar 2026   Prob (F-statistic):              0.143
+Time:                        22:31:18   Log-Likelihood:                -34.623
+No. Observations:                  43   AIC:                             77.25
+Df Residuals:                      39   BIC:                             84.29
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+===================================================================================
+                      coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------
+const              96.1883      0.142    676.903      0.000      95.901      96.476
+is_global_south    -0.1002      0.193     -0.520      0.606      -0.490       0.290
+is_policy_node     -0.0388      0.291     -0.133      0.895      -0.628       0.550
+is_digital         -0.8485      0.358     -2.373      0.023      -1.572      -0.125
+==============================================================================
+Omnibus:                        9.522   Durbin-Watson:                   2.068
+Prob(Omnibus):                  0.009   Jarque-Bera (JB):                9.740
+Skew:                          -0.796   Prob(JB):                      0.00767
+Kurtosis:                       4.704   Cond. No.                         5.01
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+INTERPRETATION:
+  - Global South coefficient: -0.10 (p=0.6062)
+    → No statistically significant difference in incoming spillover for EM bloc as a whole. Vulnerability is heterogeneous.
+================================================================================
