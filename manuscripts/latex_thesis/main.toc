@@ -1,0 +1,18 @@
+\contentsline {chapter}{Abstract}{1}{chapter*.4}%
+\contentsline {chapter}{\numberline {1}Introduction}{2}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Data and Methodology}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Data Architecture}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Econometric Transformations}{5}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Rolling Quantile VAR and Spillover Measures}{6}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Computational Implementation}{6}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Results}{7}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Tail Amplification}{7}{section.3.1}%
+\contentsline {section}{\numberline {3.2}The Green Wedge}{7}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Network Hierarchy and Direction}{8}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Community Structure and Regime Dynamics}{11}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Robustness}{12}{section.3.5}%
+\contentsline {chapter}{\numberline {4}Discussion and Contribution to the Literature}{13}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Policy and Institutional Implications}{14}{chapter.5}%
+\contentsline {chapter}{\numberline {6}Limitations and Conclusion}{15}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Limitations}{15}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Conclusion}{15}{section.6.2}%

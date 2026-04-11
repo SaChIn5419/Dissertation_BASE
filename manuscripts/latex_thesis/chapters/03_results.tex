@@ -1,0 +1,66 @@
+\chapter{Results}
+
+\section{Tail Amplification}
+
+The principal statistical result is that total connectedness is much higher in the tails than at the median. Mean connectedness at the 5th quantile is approximately 95.55\%, whereas mean connectedness at the median is approximately 78.47\%. Quantile sensitivity also shows similarly elevated values in the upper tail. Bootstrap inference strongly rejects the null hypothesis of no tail amplification.
+
+This result is fundamental because it establishes that the climate-finance nexus behaves differently under stress than under ordinary conditions. The magnitude of the difference is too large to be interpreted as a marginal variation around a stable average-state system. Because the tail values are extremely high, however, the safest interpretation is that the estimated system becomes very dense and synchronized in extreme states. The connectedness measures should therefore be read as structural network statistics rather than literal causal magnitudes.
+
+\section{The Green Wedge}
+
+The Green Wedge is the dissertation's central explanatory device. It refers to the gap between crisis-state connectedness and median connectedness, together with directional pressure across blocs. The strongest evidence for the wedge is dynamic rather than purely cross-sectional. The wedge opens when tail connectedness rises well above the median network, persists through time, and is accompanied by directional flow from policy-linked channels toward vulnerable segments of the system.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig3_green_wedge.png}
+\caption{Green Wedge Mechanism and Cross-Sectional Heterogeneity. This figure explains the Green Wedge as a structural asymmetry between crisis-state and baseline connectedness, directional cross-bloc pressure, and heterogeneity in net spillover positions.}
+\label{fig:green_wedge}
+\end{figure}
+
+\input{../../tables/latex/03_exclusion_robustness.tex}
+
+\section{Network Hierarchy and Direction}
+
+The crisis network contains a clear hierarchy of transmitters and receivers. The updated network figures make this structure explicit by mapping node size to influence and edge width to spillover strength. These rankings are best interpreted as relative network centrality and directional dependence within the estimated `GFEVD` system rather than as standalone proof of one-way causal mechanisms.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig2_hierarchy.png}
+\caption{Hierarchy of the Climate-Finance Crisis Network. This figure summarizes the hierarchy of the crisis spillover network in three panels: central transmitters, bloc-to-bloc directional intensities, and overall topology.}
+\label{fig:hierarchy}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{directional_climate_network.png}
+\caption{Directional Spillover Network at the 5th Quantile. Node size is proportional to absolute net influence and arrow thickness is proportional to directional spillover intensity.}
+\label{fig:directional_network}
+\end{figure}
+
+\input{../../tables/latex/05_top_transmitters_and_receivers.tex}
+
+\section{Community Structure and Regime Dynamics}
+
+The Louvain analysis identifies non-random community structure, and the Markov analysis indicates that elevated amplification is regime-like and persistent. These two layers strengthen the interpretation that the observed spillover system is not merely dense but structured and temporally meaningful.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{louvain_unbiased_trilemma.png}
+\caption{Community Structure of the Crisis Spillover Network. Larger nodes indicate higher weighted degree, thicker edges indicate stronger mutual influence, and node colors identify the detected communities.}
+\label{fig:louvain}
+\end{figure}
+
+\input{../../tables/latex/06_regime_and_community_summary.tex}
+
+\section{Robustness}
+
+The principal findings survive a broad robustness architecture. Exclusion tests show that removing crypto or energy reduces connectedness only modestly, whereas removing policy variables produces a much larger decline. Horizon sensitivity indicates that the connectedness result is nearly invariant across the tested horizons, and quantile sensitivity confirms that the system's behavior is non-linear rather than dependent on a single chosen quantile.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_robustness.png}
+\caption{Robustness of the Connectedness Results. This figure combines the main robustness results across exclusion tests, horizon sensitivity, and quantile sensitivity.}
+\label{fig:robustness}
+\end{figure}
+
+\input{../../tables/latex/04_horizon_robustness.tex}

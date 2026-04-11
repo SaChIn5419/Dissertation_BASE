@@ -1,0 +1,72 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{titlesec}
+
+\graphicspath{{../../results/}}
+\onehalfspacing
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=blue,
+    urlcolor=blue,
+    pdftitle={Systemic Connectedness in the Climate-Finance Nexus},
+    pdfauthor={Sachin DB}
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\Large}
+  {\chaptertitlename\ \thechapter}{12pt}{\Huge}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+
+{\Huge \textbf{Systemic Connectedness in the Climate-Finance Nexus}}\\[1.0cm]
+{\Large A High-Dimensional Rolling Quantile Network Analysis}\\[2cm]
+
+{\Large Dissertation Draft}\\[0.5cm]
+
+{\large Author: Sachin DB}\\[0.5cm]
+{\large Date: April 2026}\\[3cm]
+
+\vfill
+
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+
+\input{chapters/00_abstract}
+\input{chapters/01_introduction}
+\input{chapters/02_data_and_methodology}
+\input{chapters/03_results}
+\input{chapters/04_discussion_and_contribution}
+\input{chapters/05_policy_implications}
+\input{chapters/06_limitations_and_conclusion}
+
+\end{document}

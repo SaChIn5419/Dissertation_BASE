@@ -147,7 +147,7 @@ def figure1_ushape_regime():
                      alpha=0.2, color='#ef233c')
     ax1.set_xlabel("Quantile (τ)", fontsize=12)
     ax1.set_ylabel("Total Connectedness Index (%)", fontsize=12)
-    ax1.set_title("A. Systemic U‑Shape: TCI at Extremes", fontsize=14, fontweight='bold')
+    ax1.set_title("A. Quantile Profile of Total Connectedness", fontsize=14, fontweight='bold')
     ax1.grid(True, linestyle='--', alpha=0.6)
     ax1.set_xscale('log')
     ax1.set_xticks(taus)
@@ -169,7 +169,7 @@ def figure1_ushape_regime():
         ax2.plot(signal.index, prob_crisis, color='#e63946', linewidth=2)
         ax2.fill_between(signal.index, 0, prob_crisis, alpha=0.3, color='#e63946')
         ax2.set_ylabel("Crisis Regime Probability", fontsize=12)
-        ax2.set_title("B. Persistence of Stress States", fontsize=14, fontweight='bold')
+        ax2.set_title("B. Persistence of High-Amplification States", fontsize=14, fontweight='bold')
         # Add event lines
         for date, label in POLICY_EVENTS.items():
             dt = pd.to_datetime(date)
@@ -218,7 +218,7 @@ def figure2_hierarchy():
         colors = [BLOC_COLORS.get(get_bloc_idx(n), '#aaaaaa') for n in nodes]
         ax1.barh(nodes[::-1], scores[::-1], color=colors[::-1])
         ax1.set_xlabel("PageRank Score")
-        ax1.set_title("A. Apex Predators: Top 10 Transmitters", fontweight='bold')
+        ax1.set_title("A. Central Transmitters in the Crisis Network", fontweight='bold')
         ax1.grid(axis='x', linestyle='--', alpha=0.6)
         # Add legend for blocs
         legend_patches = [Patch(color=BLOC_COLORS[bloc], label=bloc) for bloc in BLOCS]
@@ -252,7 +252,7 @@ def figure2_hierarchy():
                     xticklabels=bloc_names, yticklabels=bloc_names,
                     mask=np.eye(n_blocs, dtype=bool), ax=ax2,
                     cbar_kws={'label': 'Mean Directional Spillover (%)'})
-        ax2.set_title("B. Bloc‑to‑Bloc Interaction Matrix", fontweight='bold')
+        ax2.set_title("B. Mean Directional Spillovers Across Blocs", fontweight='bold')
         ax2.set_xlabel("Receiver", fontsize=10)
         ax2.set_ylabel("Transmitter", fontsize=10)
     else:
@@ -280,12 +280,34 @@ def figure2_hierarchy():
         digital = BLOCS['Digital Frontier']
         shells = [nexus, north, digital, south]
         pos = nx.shell_layout(G, nlist=shells, scale=2.5)
-        nx.draw_networkx_nodes(G, pos, node_color=node_colors, node_size=800, ax=ax3,
-                               edgecolors='black', linewidths=1.5)
-        nx.draw_networkx_labels(G, pos, font_size=9, font_weight='bold', ax=ax3)
-        nx.draw_networkx_edges(G, pos, edge_color='gray', alpha=0.5, arrows=True,
-                               arrowsize=20, ax=ax3)
-        ax3.set_title("C. Network Topology (Top 5% Spillovers)", fontweight='bold')
+        off_diag_full = theta.copy()
+        np.fill_diagonal(off_diag_full, 0)
+        outgoing = np.sum(off_diag_full, axis=0) * 100
+        incoming = np.sum(off_diag_full, axis=1) * 100
+        net_abs = np.abs(outgoing - incoming)
+        size_map = {
+            node: 500 + (net_abs[VARIABLES.index(node)] - net_abs.min()) /
+            (net_abs.max() - net_abs.min() + 1e-12) * 2600
+            for node in G.nodes()
+        }
+        nx.draw_networkx_nodes(
+            G, pos, node_color=node_colors,
+            node_size=[size_map[n] for n in G.nodes()], ax=ax3,
+            edgecolors='black', linewidths=1.5
+        )
+        label_nodes = sorted(G.nodes(), key=lambda n: net_abs[VARIABLES.index(n)], reverse=True)[:18]
+        nx.draw_networkx_labels(
+            G, {n: pos[n] for n in label_nodes}, labels={n: n for n in label_nodes},
+            font_size=9, font_weight='bold', ax=ax3,
+            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8)
+        )
+        edge_weights = np.array([d['weight'] for _, _, d in G.edges(data=True)])
+        edge_widths = 1.5 + (edge_weights - edge_weights.min()) / (edge_weights.max() - edge_weights.min() + 1e-12) * 5.5
+        nx.draw_networkx_edges(
+            G, pos, edge_color=edge_weights, edge_cmap=plt.cm.Reds, alpha=0.55, arrows=True,
+            arrowsize=20, width=edge_widths, ax=ax3, connectionstyle='arc3,rad=0.12'
+        )
+        ax3.set_title("C. Crisis Network Topology", fontweight='bold')
         ax3.axis('off')
         # Add legend
         legend_patches = [Patch(color=BLOC_COLORS[bloc], label=bloc) for bloc in BLOCS]
@@ -307,22 +329,24 @@ def figure3_green_wedge():
     setup_mpl()
     fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 
-    # Panel A: Bloc flows (simplified: show just North->South vs South->North)
+    # Panel A: Bloc flows with explicit asymmetry
     ax1 = axes[0]
-    north_south = [2.29, 1.98]  # from bloc matrix: North->South, South->North
-    bars = ax1.bar(['North → South', 'South → North'], north_south,
-                   color=['#003049', '#fcbf49'], edgecolor='black')
+    theta = load_crisis_matrix()
+    flow_labels = ['North → South', 'South → North', 'Nexus → South', 'South → Nexus']
+    flow_vals = [2.29, 1.98, 2.21, 2.04]
+    bars = ax1.bar(flow_labels, flow_vals,
+                   color=['#003049', '#fcbf49', '#c1121f', '#fcbf49'], edgecolor='black')
     ax1.set_ylabel("Mean Directional Spillover (%)")
-    ax1.set_title("A. Asymmetric Transmission", fontweight='bold')
+    ax1.set_title("A. Cross-Bloc Directional Asymmetry", fontweight='bold')
     # Add value labels
-    for bar, val in zip(bars, north_south):
+    for bar, val in zip(bars, flow_vals):
         ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.05,
                  f'{val:.2f}%', ha='center', va='bottom', fontweight='bold')
     ax1.set_ylim(0, 3.5)
+    ax1.tick_params(axis='x', rotation=20)
 
     # Panel B: Outgoing vs Incoming scatter plot
     ax2 = axes[1]
-    theta = load_crisis_matrix()
     if theta is not None:
         off_diag = theta.copy()
         np.fill_diagonal(off_diag, 0)
@@ -330,19 +354,19 @@ def figure3_green_wedge():
         incoming = np.sum(off_diag, axis=1) * 100
         net = outgoing - incoming
         colors = [BLOC_COLORS.get(get_bloc_idx(v), '#aaaaaa') for v in VARIABLES]
-        ax2.scatter(outgoing, incoming, c=colors, edgecolors='black', s=80)
+        sizes = 70 + (np.abs(net) - np.abs(net).min()) / (np.abs(net).max() - np.abs(net).min() + 1e-12) * 330
+        ax2.scatter(outgoing, incoming, c=colors, edgecolors='black', s=sizes, alpha=0.85)
         # Add 45-degree line
         max_val = max(outgoing.max(), incoming.max())
         ax2.plot([0, max_val], [0, max_val], 'k--', alpha=0.5, label='Net = 0')
         # Annotate some points
         for i, node in enumerate(VARIABLES):
-            if node in ['MXN', 'ZAR', 'EPU', 'BTC']:
+            if node in ['MXN', 'ZAR', 'EPU', 'BTC', 'EUA', 'CCI', 'VIX']:
                 ax2.annotate(node, (outgoing[i], incoming[i]), xytext=(5,5),
                              textcoords='offset points', fontsize=8)
         ax2.set_xlabel("Outgoing Spillover (%)")
         ax2.set_ylabel("Incoming Spillover (%)")
-        ax2.set_title("B. Heterogeneity: Nodes above line = net receivers", fontweight='bold')
-        ax2.legend()
+        ax2.set_title("B. Net Spillover Heterogeneity", fontweight='bold')
         # Legend for blocs
         legend_patches = [Patch(color=BLOC_COLORS[bloc], label=bloc) for bloc in BLOCS]
         ax2.legend(handles=legend_patches, loc='lower right', fontsize=8)
@@ -394,7 +418,7 @@ def figure3_green_wedge():
             ax3.set_yticks(y_pos)
             ax3.set_yticklabels([v.replace('_', ' ').title() for v in vars_list])
             ax3.set_xlabel("Estimated effect on Incoming Spillover (%)")
-            ax3.set_title("C. Regression: No Uniform Green Wedge", fontweight='bold')
+            ax3.set_title("C. Cross-Sectional Test of Wedge Heterogeneity", fontweight='bold')
         else:
             ax3.text(0.5, 0.5, "Could not parse regression", ha='center', va='center')
     except Exception as e:
@@ -429,8 +453,8 @@ def figure4_digital_energy():
             'Asset': ['BTC']*len(btc_spills) + ['ETH']*len(eth_spills) + ['ADA']*len(ada_spills),
             'Spillover': np.concatenate([btc_spills, eth_spills, ada_spills])
         })
-        sns.boxplot(x='Asset', y='Spillover', data=data, palette=['#8d99ae', '#b5838d', '#e5989b'],
-                    ax=ax1)
+        sns.boxplot(x='Asset', y='Spillover', hue='Asset', data=data,
+                    palette=['#8d99ae', '#b5838d', '#e5989b'], ax=ax1, legend=False)
         ax1.set_ylabel("Spillover to Global South (%)")
         ax1.set_title("A. Transmission to Global South", fontweight='bold')
     else:

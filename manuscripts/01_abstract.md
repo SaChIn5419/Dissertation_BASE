@@ -1,0 +1,7 @@
+# Abstract
+
+This dissertation studies how climate-policy stress, energy-market turbulence, macro uncertainty, sovereign foreign exchange systems, and digital assets interact under extreme market conditions. The empirical design combines a high-dimensional rolling Quantile Vector Autoregression with generalized forecast error variance decomposition to estimate time-varying network spillovers across a 43-node system. Unlike mean-based connectedness frameworks, the quantile design targets stress states directly.
+
+The main result is that the climate-finance system becomes sharply more connected in extreme states than under median conditions. Mean total connectedness is approximately 95.6% at the 5th quantile and 78.5% at the median, with bootstrap inference strongly rejecting the null of no tail amplification. Quantile sensitivity also reveals a U-shaped pattern, with similarly elevated connectedness in the upper tail. Additional results show that policy and uncertainty variables are structurally central, community structure is non-random, and tail amplification behaves like a persistent regime rather than a transitory shock.
+
+The dissertation contributes a large integrated climate-finance network, a compiled high-performance rolling QVAR implementation, and a state-dependent interpretation of climate-financial contagion. The findings suggest that climate-finance stress should be treated as a systemic tail-risk coordination problem with implications for macroprudential oversight, reserve management, and cross-border regulatory design.

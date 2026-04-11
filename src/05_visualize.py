@@ -7,6 +7,7 @@ Only statistically significant results are visualized.
 
 Usage:
     python 05_visualize.py wedge        # Green Wedge 3-panel (TCI, Cum Spillover, Amplification)
+    python 05_visualize.py wedge_explain # Dedicated Green Wedge explainer figure
     python 05_visualize.py tci          # TCI dual visualization
     python 05_visualize.py interactive  # Plotly master timeline + Markov
     python 05_visualize.py regression   # Plot regression coefficients (from green_wedge_regression.txt)
@@ -18,6 +19,7 @@ Output Files:
     results/green_wedge_b_carbon.png            # Panel B: Cumulative wedge
     results/green_wedge_c_fiat.png              # Panel C: Amplification mechanism
     results/master_summary_figure.png           # 3-panel master figure
+    results/green_wedge_explainer.png           # Dedicated explanatory wedge figure
     results/midas_qvar_tci_dual_visualization.png
     results/regression_coefficients.png         # Regression coefficient plot
     results/interactive/interactive_master_timeline.html
@@ -283,6 +285,94 @@ def run_tci():
     plt.savefig(RESULTS_DIR / "midas_qvar_tci_dual_visualization.png", dpi=300)
     logger.info("Saved midas_qvar_tci_dual_visualization.png")
 
+def run_green_wedge_explainer():
+    """Generate a dedicated Green Wedge explainer figure for thesis use."""
+    setup_mpl()
+    df = load_data()
+    if df is None:
+        return
+
+    spread = df['TCI_05'] - df['TCI_50']
+    cum_eua_south = df['EUA_to_South_05'].cumsum()
+    mean_spread = spread.mean()
+
+    event_dates = {pd.to_datetime(k): v for k, v in POLICY_EVENTS.items()}
+    event_points = []
+    for dt, label in event_dates.items():
+        nearest_idx = df.index.get_indexer([dt], method='nearest')[0]
+        event_points.append((df.index[nearest_idx], label))
+
+    fig = plt.figure(figsize=(18, 14))
+    gs = fig.add_gridspec(3, 2, height_ratios=[1.15, 1.0, 0.95], width_ratios=[1.6, 1.0])
+
+    ax1 = fig.add_subplot(gs[0, :])
+    ax1.plot(df.index, df['TCI_05'], color=COLORS["tci_tail"], linewidth=3.2, label='Tail TCI (τ=0.05)')
+    ax1.plot(df.index, df['TCI_50'], color=COLORS["tci_base"], linewidth=2.0, alpha=0.95, label='Median TCI (τ=0.50)')
+    ax1.fill_between(df.index, df['TCI_50'], df['TCI_05'], where=(df['TCI_05'] >= df['TCI_50']),
+                     color=COLORS["stress"], alpha=0.18, label='Green Wedge amplification gap')
+    for dt, label in event_points:
+        ax1.axvline(dt, color='black', linestyle=':', linewidth=1.5, alpha=0.7)
+        ax1.text(dt, 99.2, label.split(" (")[0], ha='center', va='top', fontsize=10,
+                 bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="black", alpha=0.8))
+    ax1.set_ylim(75, 100)
+    ax1.set_title("A. The Green Wedge as the gap between crisis and median connectedness", fontsize=18, fontweight='bold')
+    ax1.set_ylabel("Total Connectedness (%)", fontweight='bold')
+    ax1.legend(loc='lower left', ncol=3, frameon=True)
+
+    ax2 = fig.add_subplot(gs[1, 0])
+    ax2.plot(df.index, spread, color=COLORS["spread"], linewidth=3)
+    ax2.axhline(mean_spread, color='black', linestyle='--', alpha=0.6, label=f'Mean gap = {mean_spread:.2f} pp')
+    ax2.fill_between(df.index, mean_spread, spread, where=(spread >= mean_spread),
+                     color=COLORS["stress"], alpha=0.22)
+    for dt, label in event_points:
+        ax2.axvline(dt, color=_event_color(label), linestyle=':', linewidth=1.5, alpha=0.6)
+    ax2.set_title("B. Time variation in tail amplification", fontsize=16, fontweight='bold')
+    ax2.set_ylabel("TCI₀.₀₅ − TCI₀.₅₀ (pp)", fontweight='bold')
+    ax2.legend(loc='upper right', frameon=True)
+
+    ax3 = fig.add_subplot(gs[1, 1])
+    ax3.plot(df.index, cum_eua_south, color=COLORS["carbon_neg"], linewidth=3)
+    ax3.axhline(0, color='black', linewidth=1.6)
+    ax3.fill_between(df.index, 0, cum_eua_south, where=(cum_eua_south < 0),
+                     color=COLORS["carbon_neg"], alpha=0.25, label='Net carbon/policy pressure on South')
+    ax3.fill_between(df.index, 0, cum_eua_south, where=(cum_eua_south >= 0),
+                     color=COLORS["carbon_pos"], alpha=0.2, label='Net South rebound')
+    for dt, label in event_points:
+        ax3.axvline(dt, color=_event_color(label), linestyle=':', linewidth=1.5, alpha=0.6)
+    ax3.set_title("C. Cumulative directional pressure from EUA to the Global South", fontsize=16, fontweight='bold')
+    ax3.set_ylabel("Cumulative net spillover (%)", fontweight='bold')
+    ax3.legend(loc='lower left', frameon=True)
+
+    ax4 = fig.add_subplot(gs[2, 0])
+    categories = ['Bootstrap ΔTCI', 'No Energy Δ%', 'No Crypto Δ%', 'No Policy Δ%']
+    values = [17.08, -4.4, -4.4, -34.8]
+    bars = ax4.bar(categories, values, color=['#1b263b', '#6c757d', '#8d99ae', '#c1121f'], edgecolor='black')
+    ax4.axhline(0, color='black', linewidth=1.4)
+    for bar, val in zip(bars, values):
+        ax4.text(bar.get_x() + bar.get_width()/2, val + (0.7 if val >= 0 else -2.2),
+                 f'{val:+.1f}', ha='center', va='bottom' if val >= 0 else 'top', fontweight='bold')
+    ax4.set_title("D. Structural evidence behind the wedge", fontsize=16, fontweight='bold')
+    ax4.set_ylabel("Effect on connectedness", fontweight='bold')
+    ax4.tick_params(axis='x', rotation=15)
+
+    ax5 = fig.add_subplot(gs[2, 1])
+    ax5.axis('off')
+    explainer = (
+        "How to read the Green Wedge\n\n"
+        "1. The wedge opens when tail connectedness rises far above the median network.\n"
+        "2. That opening is persistent rather than a one-day spike.\n"
+        "3. The directional series shows the wedge is tied to cross-bloc stress transmission.\n"
+        "4. Exclusion tests show policy variables matter far more than crypto or energy removal alone.\n"
+        "5. The dynamic wedge is therefore a system-level amplification feature, not a cosmetic chart gap."
+    )
+    ax5.text(0.02, 0.98, explainer, ha='left', va='top', fontsize=13,
+             bbox=dict(boxstyle="round,pad=0.45", fc="#f8f9fa", ec="#adb5bd"))
+
+    plt.suptitle("The Green Wedge: amplification, direction, and structural support", fontsize=24, fontweight='bold', y=0.99)
+    plt.tight_layout(rect=[0, 0.02, 1, 0.97])
+    plt.savefig(RESULTS_DIR / "green_wedge_explainer.png", dpi=300)
+    logger.info("Saved green_wedge_explainer.png")
+
 def run_regression_figure():
     """
     Plot regression coefficients from the Green Wedge panel regression.
@@ -495,12 +585,14 @@ def _get_above_threshold_intervals(series, threshold):
 def main():
     parser = argparse.ArgumentParser(description="Generate publication-ready figures.")
     parser.add_argument("stage", nargs="?", default="all",
-                        choices=["wedge", "tci", "interactive", "regression", "all"],
+                        choices=["wedge", "wedge_explain", "tci", "interactive", "regression", "all"],
                         help="Which figure set to generate.")
     args = parser.parse_args()
 
     if args.stage == "wedge":
         run_green_wedge()
+    elif args.stage == "wedge_explain":
+        run_green_wedge_explainer()
     elif args.stage == "tci":
         run_tci()
     elif args.stage == "interactive":
@@ -509,6 +601,7 @@ def main():
         run_regression_figure()
     elif args.stage == "all":
         run_green_wedge()
+        run_green_wedge_explainer()
         run_tci()
         run_interactive()
         run_regression_figure()

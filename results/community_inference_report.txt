@@ -14,9 +14,9 @@ STABILITY ANALYSIS (Weight Jitter)
 ----------------------------------------------------------------------
   Perturbation: ε ~ N(0, 0.05) applied to edge weights
   Replications: 50
-  Mean NMI (jitter): 0.7034
-  NMI Std Dev: 0.0561
-  NMI Range: [0.5902, 0.8205]
+  Mean NMI (jitter): 0.7026
+  NMI Std Dev: 0.0494
+  NMI Range: [0.5964, 0.8229]
 
 ----------------------------------------------------------------------
 SIGNIFICANCE TEST (Permutation)
@@ -24,9 +24,9 @@ SIGNIFICANCE TEST (Permutation)
   H₀: Community structure = random (NMI from permuted labels)
   H₁: Community structure is non-random
   Permutation replications: 200
-  Observed NMI: 0.7034
-  Null distribution mean: 0.4212
-  Null distribution max: 0.5213
+  Observed NMI: 0.7026
+  Null distribution mean: 0.4241
+  Null distribution max: 0.5044
   Permutation p-value: 0.000000
   VERDICT: REJECT H₀ (***). Communities are significantly non-random.
 

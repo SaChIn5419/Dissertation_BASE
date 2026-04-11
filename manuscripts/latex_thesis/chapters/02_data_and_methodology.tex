@@ -1,0 +1,51 @@
+\chapter{Data and Methodology}
+
+\section{Data Architecture}
+
+The empirical system combines four blocs: a policy-energy nexus, Global North anchor currencies, Global South and emerging-market currencies, and digital assets. This structure is designed to capture climate-policy and uncertainty channels together with cross-border FX and digital-market adjustment.
+
+The underlying data-processing workflow is implemented in \texttt{src/01\_data\_pipeline.py}. Market and macroeconomic series are transformed into business-day aligned matrices of log returns and Parkinson volatility. These transformations are necessary because raw price levels are non-stationary and because direct inclusion of high-dimensional OHLC data would generate both collinearity and dimensionality problems.
+
+\section{Econometric Transformations}
+
+Log returns are defined as:
+
+\begin{equation}
+r_t = \ln\left(\frac{P_t}{P_{t-1}}\right)
+\end{equation}
+
+Parkinson volatility is defined as:
+
+\begin{equation}
+\sigma^2_{P,t} = \frac{1}{4 \ln 2}\left(\ln\frac{H_t}{L_t}\right)^2
+\end{equation}
+
+The project validates stationarity using Augmented Dickey-Fuller tests before estimation. The processed return and volatility matrices satisfy the stationarity requirement used in the connectedness framework.
+
+\section{Rolling Quantile VAR and Spillover Measures}
+
+The core model is a rolling Quantile Vector Autoregression. The quantile objective is:
+
+\begin{equation}
+\rho_\tau(u) = u\left(\tau - \mathbf{1}(u < 0)\right)
+\end{equation}
+
+This allows the model to target specific parts of the conditional distribution rather than focusing only on mean behavior. After local estimation, generalized forecast error variance decomposition is used to derive directional spillovers. Total connectedness is then defined as:
+
+\begin{equation}
+TCI_{\tau,t} = \frac{\sum_{i \neq j} \theta_{ij,t}(\tau)}{\sum_{i,j} \theta_{ij,t}(\tau)} \times 100
+\end{equation}
+
+Directional roles are summarized by:
+
+\begin{equation}
+Net_i(\tau) = To_i(\tau) - From_i(\tau)
+\end{equation}
+
+The estimation engine is implemented in Rust in order to make the rolling high-dimensional quantile design computationally feasible.
+
+\section{Computational Implementation}
+
+The project's computational architecture is an important part of its contribution. The rolling QVAR engine is implemented in Rust within \texttt{qvar\_engine/src/main.rs}. This architecture was chosen because the combination of a large system, rolling windows, quantile optimization, and repeated GFEVD calculations is computationally burdensome in standard interpreted workflows.
+
+\input{../../tables/latex/02_quantile_profile.tex}

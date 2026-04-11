@@ -56,6 +56,13 @@ BLOCS = {
 
 MATRIX_FILE = "qvar_engine/crisis_directional_matrix.csv"
 
+BLOC_COLORS = {
+    'Nexus (Policy/Energy)': '#c1121f',
+    'Global North (Anchors)': '#1d3557',
+    'Global South (Receivers)': '#e09f3e',
+    'Digital Frontier': '#6c757d'
+}
+
 def setup_style():
     plt.style.use('default')
     plt.rcParams.update({
@@ -80,6 +87,22 @@ def load_spillovers():
         return df
     except Exception as e:
         print(f"Error loading spillovers: {e}"); return None
+
+def get_bloc(node):
+    for bloc, members in BLOCS.items():
+        if node in members:
+            return bloc
+    return None
+
+def scale_series(values, min_size, max_size):
+    arr = np.asarray(values, dtype=float)
+    if arr.size == 0:
+        return arr
+    lo = np.nanmin(arr)
+    hi = np.nanmax(arr)
+    if np.isclose(lo, hi):
+        return np.full_like(arr, (min_size + max_size) / 2.0)
+    return min_size + (arr - lo) * (max_size - min_size) / (hi - lo)
 
 # ============================================================================
 # SECTION A: BOOTSTRAP VALIDATION — FULL INFERENCE REPORT
@@ -417,19 +440,44 @@ def run_louvain():
     community_mapping = {}
     for idx, comm in enumerate(p_ref):
         for node in comm: community_mapping[node] = idx
-    plt.figure(figsize=(18, 15))
-    pos = nx.spring_layout(G_ref, k=3.2, iterations=400, seed=42)
+    plt.figure(figsize=(19, 15))
+    pos = nx.spring_layout(G_ref, k=2.6, iterations=500, seed=42, weight='weight')
     cmap = plt.get_cmap('tab10', n_communities)
+    weighted_degree = dict(G_ref.degree(weight='weight'))
+    node_sizes = {node: size for node, size in zip(
+        G_ref.nodes(),
+        scale_series([weighted_degree[n] for n in G_ref.nodes()], 1200, 4200)
+    )}
     for i in range(n_communities):
         nodes = [n for n in G_ref.nodes() if community_mapping.get(n) == i]
+        sizes = [node_sizes[n] for n in nodes]
         nx.draw_networkx_nodes(G_ref, pos, nodelist=nodes, node_color=[cmap(i)],
-                               node_size=2000, edgecolors='black', linewidths=2.5,
+                               node_size=sizes, edgecolors='black', linewidths=2.2,
                                label=f"Community {i+1} ({len(nodes)} nodes)")
-    nx.draw_networkx_labels(G_ref, pos, font_size=11, font_weight="bold", font_family="serif")
-    nx.draw_networkx_edges(G_ref, pos, width=[d['weight']*15 for u,v,d in G_ref.edges(data=True)],
-                           edge_color='#CCCCCC', alpha=0.4)
-    plt.title(f"Community Structure (NMI = {observed_nmi:.2f}, perm. p = {perm_p_value:.4f})", fontsize=22, fontweight='bold', pad=30)
+    edge_weights = np.array([d['weight'] for _, _, d in G_ref.edges(data=True)])
+    edge_widths = scale_series(edge_weights, 1.5, 8.0)
+    nx.draw_networkx_edges(
+        G_ref, pos, width=edge_widths, edge_color=edge_weights, edge_cmap=plt.cm.Greys,
+        edge_vmin=edge_weights.min(), edge_vmax=edge_weights.max(), alpha=0.45
+    )
+    label_nodes = sorted(weighted_degree, key=weighted_degree.get, reverse=True)[:18]
+    label_pos = {n: pos[n] for n in label_nodes}
+    nx.draw_networkx_labels(
+        G_ref, label_pos, labels={n: n for n in label_pos},
+        font_size=10, font_weight="bold", font_family="serif",
+        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none", alpha=0.85)
+    )
+    plt.title(
+        f"Community Structure of the Crisis Spillover Network\n"
+        f"Node size = weighted degree, edge width = mutual spillover, NMI = {observed_nmi:.2f}",
+        fontsize=22, fontweight='bold', pad=28
+    )
     plt.legend(title="Detected Communities", loc='upper left', bbox_to_anchor=(1, 1), fontsize=12)
+    plt.figtext(
+        0.5, 0.02,
+        "Interpretation: larger nodes are more structurally embedded; thicker links indicate stronger mutual spillovers.",
+        ha='center', fontsize=11, style='italic'
+    )
     plt.axis("off"); plt.tight_layout()
     plt.savefig("results/louvain_unbiased_trilemma.png", dpi=300)
     print(">> Saved: results/louvain_unbiased_trilemma.png")
@@ -474,7 +522,7 @@ def run_network():
     global_north = ['EUR', 'GBP', 'CHF', 'JPY', 'CAD', 'AUD', 'NZD', 'SEK', 'NOK', 'DKK']
     global_south = [v for v in VARIABLES if v not in nexus_core and v not in global_north]
     off_flat = off_diag[off_diag > 0]
-    threshold = np.percentile(off_flat, 95)
+    threshold = np.percentile(off_flat, 96)
     G = nx.DiGraph(); G.add_nodes_from(VARIABLES)
     for i in range(len(VARIABLES)):
         for j in range(len(VARIABLES)):
@@ -487,15 +535,27 @@ def run_network():
         if node in nexus_core: colors.append('#d62828')
         elif node in global_north: colors.append('#003049')
         else: colors.append('#fcbf49')
-    nx.draw_networkx_nodes(G, pos, node_color=colors, node_size=3300,
-                           edgecolors='#333333', linewidths=2.5, alpha=0.98)
+    node_sizes = scale_series(np.abs(net), 1800, 5200)
+    nx.draw_networkx_nodes(
+        G, pos, node_color=colors, node_size=node_sizes,
+        edgecolors='#333333', linewidths=2.5, alpha=0.98
+    )
     edges_list = list(G.edges(data=True))
     if edges_list:
         ws = np.array([d['weight'] for _,_,d in edges_list])
-        nw = 3.0 + (ws - threshold) / (ws.max() - threshold) * 6.0
-        nx.draw_networkx_edges(G, pos, width=nw, edge_color='#606060',
-                               alpha=0.35, arrowsize=35, connectionstyle='arc3,rad=0.15')
-    nx.draw_networkx_labels(G, pos, font_size=13, font_weight="bold", font_family="serif")
+        nw = scale_series(ws, 1.8, 9.0)
+        nx.draw_networkx_edges(
+            G, pos, width=nw, edge_color=ws, edge_cmap=plt.cm.Reds,
+            edge_vmin=ws.min(), edge_vmax=ws.max(),
+            alpha=0.55, arrowsize=35, arrowstyle='-|>', connectionstyle='arc3,rad=0.18'
+        )
+    label_nodes = list(np.array(VARIABLES)[np.argsort(np.abs(net))[::-1][:24]])
+    label_pos = {n: pos[n] for n in label_nodes if n in pos}
+    nx.draw_networkx_labels(
+        G, label_pos, labels={n: n for n in label_pos},
+        font_size=13, font_weight="bold", font_family="serif",
+        bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.82)
+    )
     from matplotlib.lines import Line2D
     legend_elements = [
         Line2D([0],[0], marker='o', color='w', label='Nexus Core', markerfacecolor='#d62828', markersize=20),
@@ -503,7 +563,12 @@ def run_network():
         Line2D([0],[0], marker='o', color='w', label='Global South', markerfacecolor='#fcbf49', markersize=20),
     ]
     plt.legend(handles=legend_elements, loc='lower left', fontsize=18, title="Blocs", title_fontsize=20)
-    plt.title("Directional Spillover Network (Top 5% edges, τ=0.05)", fontsize=28, fontweight='bold', pad=30)
+    plt.title("Directional Spillover Network at the 5th Quantile", fontsize=25, fontweight='bold', pad=26)
+    plt.figtext(
+        0.5, 0.03,
+        "Large nodes are stronger net transmitters/receivers in absolute terms. Thicker, darker arrows indicate stronger directional influence.",
+        ha='center', fontsize=12, style='italic'
+    )
     plt.axis("off"); plt.tight_layout()
     plt.savefig("results/directional_climate_network.png", dpi=300, facecolor='white', bbox_inches='tight')
     print(">> Saved: results/directional_climate_network.png")
@@ -750,4 +815,3 @@ if __name__ == "__main__":
         runners[stage]()
     else:
         print(f"Unknown stage: {stage}. Options: {list(runners.keys()) + ['all']}")
-
