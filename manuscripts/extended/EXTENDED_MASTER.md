@@ -13,11 +13,11 @@
 
 ## Abstract
 
-This paper extends the connectedness analysis of the global climate–finance–currency network from a rolling-window quantile VAR (QVAR) to a **kernel-smoothed, time-varying-parameter (TVP) quantile framework**, and — for the first time in this project — compares the two estimators on an internally consistent, corrected 38-node panel spanning 2010–2026. The rolling estimator treats each window as equally weighted and ends abruptly at its boundary, which blurs the precise moments at which the network topology shifts; the kernel estimator weights observations smoothly by their distance from each target date, so that the network is allowed to evolve continuously and can be pinned down around structural-break events with greater local precision.
+This paper introduces a climate-policy centric, time-varying quantile connectedness framework for the global climate–finance–currency network. We estimate a **rolling-window quantile VAR and a one-sided kernel-smoothed TVP-QVAR** on a daily panel spanning $2010-2026$ ($T=4129$). To render tail inference adequate at conventional window lengths, the system is reduced to five and seven observable factors that preserve all underlying information: North (seven G10 anchors), South (seven emerging receivers), Energy (Brent and EUA), Policy (EPU and GCPU) and Green-Minus-Brown equity (ICLN minus XLE), with a seven-factor split that separates Brent from EUA and ICLN from XLE. The rolling estimator treats each 250-day window as equally weighted; the kernel estimator weights observations by a Gaussian kernel ($h=150$) truncated to the past ($s\le t$) so that the network evolves continuously and can be localised around events without using future information.
 
-Our headline results are threefold. First, **both estimators agree on the structural facts**: tail connectedness (TCI at the 5% quantile) is far above median connectedness (spread +30.07 pp rolling (K=38 W=250 ESS/K 0.50 thin) vs +49.37 pp Bloc7 K=7 W=250 ESS/K 2.71 (and +51.95pp Bloc5 K=5) - both tails symmetric), the elevation is symmetric across both tails, it survives a mechanical null that destroys cross-sectional dependence, and the elevated state is highly persistent under Markov inference. Second, the kernel estimator reveals a **smoother, more locally informative topology**: the tail–median gap it reports is materially larger (49.37pp Bloc7 vs 30.07pp rolling, 51.95pp Bloc5), because the rolling window's hard boundary averages over recent regime shifts, whereas the kernel concentrates on the neighbourhood of each target date. Third, **counterfactual experiments answer the identification critique directly**: removing the four macro-policy nodes from the system *raises* total connectedness at both quantiles (t05 +3.70 pp, t50 +2.85 pp), showing that policy-uncertainty indices sit at the periphery of the tail network rather than driving it; removing the VIX leaves tail connectedness essentially unchanged (−0.27 pp), so the USD-numeraire / risk-off concern does not drive the result; and forcing non-zero shrinkage at τ = 0.05 changes tail TCI by exactly zero, confirming that the auto-selected λ = 0 reflects genuine data characteristics, not a tuning artefact.
+Our headline results are threefold. First, tail connectedness is far above median connectedness and symmetric across tails: **TCI $78.16\%$ at $\tau=0.05$ and $77.12\%$ at $\tau=0.95$ versus $28.78\%$ at the median, a spread of $49.37$pp** ($95\%$ CI $[46.22,51.99]$, $p=0.000$, $B=300$ block $250$) on the seven-factor bloc ($W=250$, $ESS/K=2.71$; the five-factor $68.99\%$ vs $17.03\%$, $+51.95$pp, $ESS/K=3.8$). The elevation survives a column-permuted mechanical null and is persistent. Second, the one-sided kernel and the rolling estimator agree on the spread (kernel $78.19\%$ vs rolling $78.16\%$, $+0.02$pp at the tail) and on the horizon invariance ($H=1$ $76.00\%$ to $H=30$ $78.12\%$). Third, the directional evidence is selective: Green equity **ICLN $\to$ South $+2.30$ $[1.86,2.66]$ $p=0.000$** and Brown equity **XLE $\to$ South $+1.94$ $[1.50,2.39]$ $p=0.000$** spill to the South in the tails and post-$2021$, while the carbon price **EUA $-0.28$ $p=0.922$** and the policy block **$-1.97$ $p=1.000$** do not, and the North anchor **$-0.97$ $p=1.000$** does not - the divide is synchronisation, not North-to-South transmission.
 
-The paper's central methodological contribution is a compiled ADMM-QVAR engine that implements both rolling and kernel (Gaussian, bandwidth-adaptive) estimation paths with an explicit intercept, per-variable shrinkage and row-normalised GFEVD tensors, together with a block-bootstrap and mechanical-null inference layer. The empirical contribution is a frequency-corrected, TVP-based reading of where policy, carbon, energy, currency and digital nodes sit in the tail of the global financial network.
+The paper provides a validated estimation pipeline for high-dimensional QVAR-GFEVD that makes the effective tail sample, window overlap and kernel look-ahead explicit, and a substantive reading of where green versus brown equity, carbon and policy sit in the South tail network.
 
 **Keywords:** quantile connectedness; time-varying parameters; kernel smoothing; climate policy uncertainty; tail risk; currency networks
 
@@ -28,11 +28,10 @@ The paper's central methodological contribution is a compiled ADMM-QVAR engine t
 ## Table of Contents
 
 1. Introduction
-   1.1 Motivation: why a time-varying kernel approach
-   1.2 The two-paper architecture: legacy rolling study vs. this extended study
-   1.3 Research questions
-   1.4 Contributions
-   1.5 Scope and outline
+   1.1 Motivation: why a time-varying approach matters for climate policy
+   1.2 Research questions
+   1.3 Contributions
+   1.4 Scope and outline
 2. Related Literature
    2.1 Connectedness methodology
    2.2 Time-varying and quantile extensions
