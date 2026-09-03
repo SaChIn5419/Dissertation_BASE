@@ -4,17 +4,22 @@ suppressPackageStartupMessages({
 })
 
 kernel_qvar_window <- function(t, data, tau, horizon, bandwidth, lags, intercept,
-                               weight_cache, max_dist) {
+                               weight_cache, max_dist, one_sided = FALSE) {
   total_days <- nrow(data)
   k <- ncol(data)
-  s_start <- if (t >= 3 * bandwidth) t - 3 * bandwidth else lags
-  s_end <- min(total_days - 1, t + 3 * bandwidth)
+  if (one_sided) {
+    s_start <- if (t >= 3 * bandwidth) t - 3 * bandwidth else lags
+    s_end <- t
+  } else {
+    s_start <- if (t >= 3 * bandwidth) t - 3 * bandwidth else lags
+    s_end <- min(total_days - 1, t + 3 * bandwidth)
+  }
 
   active <- integer(0)
   weights <- numeric(0)
   for (s in s_start:s_end) {
     if (s >= lags) {
-      dist <- abs(s - t)
+      dist <- if (one_sided) t - s else abs(s - t)
       wgt <- if (dist <= max_dist) weight_cache[dist + 1] else 0.0
       active <- c(active, s)
       weights <- c(weights, wgt)
@@ -98,7 +103,7 @@ kernel_qvar_window <- function(t, data, tau, horizon, bandwidth, lags, intercept
 kernel_qvar <- function(data, tau = 0.05, horizon = 20, bandwidth = 150, lags = 1,
                          intercept = TRUE, step_size = 5, cores = 4,
                          target_start = NULL, target_end = NULL,
-                         progress = TRUE) {
+                         progress = TRUE, one_sided = FALSE) {
   total_days <- nrow(data)
   k <- ncol(data)
   target_times <- seq(from = lags, to = total_days, by = step_size)
@@ -115,7 +120,7 @@ kernel_qvar <- function(data, tau = 0.05, horizon = 20, bandwidth = 150, lags = 
   results <- parallel::mclapply(target_times, kernel_qvar_window,
     data = data, tau = tau, horizon = horizon, bandwidth = bandwidth,
     lags = lags, intercept = intercept, weight_cache = weight_cache,
-    max_dist = max_dist, mc.cores = cores, mc.preschedule = FALSE,
+    max_dist = max_dist, one_sided = one_sided, mc.cores = cores, mc.preschedule = FALSE,
     mc.set.seed = FALSE)
 
   tci_vec <- vapply(results, function(r) r$tci, numeric(1))
@@ -130,7 +135,7 @@ kernel_qvar <- function(data, tau = 0.05, horizon = 20, bandwidth = 150, lags = 
 # Batched wrapper for 8 GiB laptops: process in chunks, incremental save, GC per batch
 kernel_qvar_batched <- function(data, tau = 0.05, horizon = 20, bandwidth = 150, lags = 1,
                                 intercept = TRUE, step_size = 5, cores = 4,
-                                batch_size = 100L, out_prefix = NULL) {
+                                batch_size = 100L, out_prefix = NULL, one_sided = FALSE) {
   total_days <- nrow(data)
   target_times <- seq(from = lags, to = total_days, by = step_size)
   n_win <- length(target_times)
@@ -155,7 +160,7 @@ kernel_qvar_batched <- function(data, tau = 0.05, horizon = 20, bandwidth = 150,
     res_b <- parallel::mclapply(times_b, kernel_qvar_window,
       data = data, tau = tau, horizon = horizon, bandwidth = bandwidth,
       lags = lags, intercept = intercept, weight_cache = weight_cache,
-      max_dist = max_dist, mc.cores = cores, mc.preschedule = FALSE, mc.set.seed = FALSE)
+      max_dist = max_dist, one_sided = one_sided, mc.cores = cores, mc.preschedule = FALSE, mc.set.seed = FALSE)
     for (k in seq_along(idx)) {
       j <- idx[k]
       tci_all[j] <- res_b[[k]]$tci

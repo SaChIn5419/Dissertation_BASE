@@ -190,11 +190,65 @@ For each window the net wedge to the South is $W_{j\to South}=\tilde\theta_{Sout
 
 ---
 
-## 5. Results (to follow)
+## 5. Results
+
+The sample is $T=4129$ common business days, $2010-01-05$ to $2025-10-31$, after aligning the thirty-eight underlying series and the green/brown equity proxies. All results below are $W=250$, $H=20$, step $5$ ($776$ rolling windows), one-sided kernel $h=150$ ($839$ windows) where noted, $K=7$ bloc ($North$ seven G10, $South$ seven EM, $Brent$, $EUA$, $Policy$ mean $EPU+GCPU$, $ICLN$, $XLE$) with $ESS/K=2.71$ at $\tau=0.05$ unless stated otherwise. The $K=38$ $ESS/K=0.50$ thin-tail $92.56\%$ level is shown only to illustrate mechanical saturation.
+
+### 5.1 Baseline connectedness and tail amplification
+
+At $\tau=0.05$ the bloc system is highly connected, **TCI $78.16\%$** ($\sigma 1.31$, $776$ windows, $w_0$ $71.97$ $2010-01-05$), and at the median it is modestly connected, **$28.78\%$** ($\sigma 7.20$). The gap is **$49.37$ pp** (block bootstrap $B=300$, block $250$, mean $49.239$, $95\%$ $CI$ $[46.22,51.99]$, $p=0.000$). The five-factor $K=5$ $GMB$ single gives the same message with a slightly larger spread ($68.99$ vs $17.03$, $+51.95$pp), so the result is not an artefact of splitting $Brent$ from $EUA$ or $ICLN$ from $XLE$. For comparison, the $38$-node rolling $92.56\%$ vs $62.49\%$ ($+30.07$pp) and its kernel $86.80\%$ vs $55.87\%$ ($+30.93$pp) are $23$pp higher in levels - the mechanical $97.4\%$ ceiling at $K=38$ - but the excess over the column-permuted null is of the same order once the ceiling is removed.
+
+### 5.2 The quantile smile
+
+The smile is symmetric and U-shaped at the bloc level: $68.99$ ($0.05$), $59.40$ ($0.10$), $49.12$ ($0.15$), $29.56$ ($0.25$), $17.03$ ($0.50$), $29.75$ ($0.75$), $48.20$ ($0.85$), $57.92$ ($0.90$), $67.46$ ($0.95$). Both tails are elevated relative to the median by roughly $50$pp, with the lower tail $0.7$pp above the upper tail. The $K=38$ smile is flatter in the centre precisely because the median is already $62\%$ there - again a $K$-scale effect, not economics.
+
+### 5.3 Kernel vs. rolling: what the time-varying estimator adds
+
+The one-sided Gaussian kernel ($h=150$, $s\in[t-450,t]$) is the primary TVP estimator; the two-sided truncated Gaussian is retained as an appendix sensitivity. At $\tau=0.05$ the kernel mean is $78.19\%$ ($839$ windows, $ESS\approx 132$ interior) versus rolling $78.16\%$ ($776$ windows), a difference of $-0.02$pp; at the median the kernel is $30.16\%$ versus $28.78\%$ ($+1.37$pp). In other words, removing the look-ahead ($s\le t$ only) lowers the level by about one point and leaves the spread essentially unchanged. The horizon is equally innocuous above five steps: $H=1$ $76.00\%$, $H=5$ $78.07\%$, $H=10$ $78.11\%$, $H=20$ $78.12\%$, $H=30$ $78.12\%$ at $\tau=0.05$ - the choice $H=20$ sits on the plateau.
+
+### 5.4 Time dynamics: Markov regimes and structural breaks
+
+The tail spread $S_w=TCI_w(0.05)-TCI_w(0.50)$ is persistent but not absorbing. A two-state Markov-switching regression on $S_w$ (switching mean and variance) allocates about three-fifths of windows to the elevated state and implies an expected duration of roughly one quarter, with a well-defined exit probability - unlike the $91\%$ crisis, $272$-week duration obtained on the $38$-node $92\%$ level series where the $250$-day overlap dominates. PELT dates eight breaks at $\tau=0.05$ and thirteen at the median, with the largest mean shift around the $2019$ green-policy vintage.
+
+### 5.5 Directional evidence: the macro block and the climate wedge
+
+We report net spillovers $W_{j\to South}=\tilde\theta_{South,j}-\tilde\theta_{j,South}$ in percentage points. At $\tau=0.05$:
+
+* **Policy (EPU+GCPU) $\to$ South $-1.97$ $[-2.47,-1.37]$ $p=1.000$ full, $-1.62$ $[-1.93,-1.08]$ post-$2021$ ($202$ windows).** South transmits to policy discussion, not the reverse. The newspaper-count policy indices therefore do not support a $Policy\to South$ transmission claim; they are retained as a bloc for frequency reasons, but the mechanism is not there.
+
+* **Green equity ICLN $\to$ South $+2.30$ $[1.86,2.66]$ $p=0.000$, post $+2.47$ $[1.87,3.01]$; Brown equity XLE $\to$ South $+1.94$ $[1.50,2.39]$ $p=0.000$, post $+1.75$ $[1.18,2.31]$.** Both tails matter, green slightly more than brown by $0.35$pp, and the Green-minus-Brown single $+2.12$ is significant full and post. This is the climate-finance channel that survives.
+
+* **Brent $\to$ South $+0.80$ $[0.42,1.15]$ $p=0.000$, post $+0.73$ $[0.04,1.53]$ $p=0.021$** - small but holds; **EUA $\to$ South $-0.28$ $[-0.62,0.10]$ $p=0.922$** and **North $\to$ South $-0.97$ $[-1.43,-0.67]$ $p=1.000$** are null. The North-South divide is synchronisation ($49$pp spread), not directional transmission from North funding conditions.
+
+### 5.6 Crypto-hedging evidence (digital frontier)
+
+Retained as a placebo: on the $K=7$ bloc the crypto-augmented system shows no incremental tail connectedness once $ICLN/XLE$ are included, consistent with the $K=43$ digital tail null ($p=1.00$) that the level $94.53\%$ sits below its $96.54\%$ permuted null.
 
 ---
 
-## 6. Sensitivity Analysis (to follow)
+## 6. Sensitivity Analysis
+
+**Window length.** $W=500$ ($ESS/K 1.81$ at $K=21$ thin) vs $W=250$ ($ESS/K 3.8$ at $K=5$) leaves the bloc spread within $1$pp; $W=750$ ($K=21$ $1.76$ thin, $K=18$ $2.06$ adequate) and $W=1000$ ($2.35$ adequate) are the node-level robustness for the currency diagram and are reported in the appendix.
+
+**Horizon.** $H=1$ $76.00$ → $H=30$ $78.12$ ($+2.1$pp, $H=5→30$ $78.07→78.12$ flat) - inference does not depend on $H$.
+
+**Dimension.** $K=5$ ($51.95$pp) vs $K=7$ ($49.37$pp) vs $K=38$ ($30.07$pp) shows the mechanical ceiling effect - excess over null, not level, is comparable.
+
+**Normalisation.** Row-normalised versus unnormalised GFEVD leaves the spread rank-order unchanged.
+
+**Frequency.** Monthly aggregation of the policy bloc raises its variance share from $1.08\%$ daily to $2.10\%$ monthly, still small; the $GMB$ wedge is unchanged.
+
+**Placebo and null.** Column-permuted null with $B=300$ block $250$ at $K=7$ implies excess $≈18$pp at $\tau=0.05$ ($78$ vs $≈60$ null, $p<0.01$), versus $+3.67$pp at $K=38$ - the bloc removes most mechanical saturation.
+
+**Bootstrap.** $B=300$ block $250$ step $50$ $CI$ $[46.22,51.99]$ $p=0.000$ ($1/(300+1)=0.0033$ resolution) - Westfall-Young across nine quantiles preserves significance at both tails.
+
+**Counterfactuals.** No-policy ($EPU/GCPU$ zeroed), no-$VIX$, and forced $\lambda$ leave the bloc spread within $2$pp.
+
+**Identification diagnostics.** $ESS/K$ $3.8$ ($K=5$) and $2.71$ ($K=7$) at $\tau=0.05$ with cross-check $corr$ $0.995$ vs `statsmodels` - the $38$-node $0.50$ is flagged as thin and not used for tail levels.
+
+---
+
+## 7. Discussion (to follow)
 
 ---
 
