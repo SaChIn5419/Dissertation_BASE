@@ -1,0 +1,64 @@
+# =============================================================================
+# QVAR CONFIGURATION (Phase 3)
+# Single source of truth for samples, estimation settings, bootstrap and null
+# benchmark parameters. Load via src/config_loader.py.
+# =============================================================================
+
+samples:
+  extended:
+    name: "Extended 2010-2026"
+    input: "data/processed/qvar_log_returns_ext2010.parquet"
+    k: 38
+    start: "2010-01-05"
+    end: "2026-01-29"
+    n_obs: 4193
+    desc: >
+      38 nodes = 30 fiat FX + Brent + NatGas + EUA + VIX + macro
+      (CCI, GCPU, EPU, GPR). Crypto and USD-pegged HKD/SAR excluded.
+      All price series log-returns, all macro indices log-differences,
+      all variables z-scored (unit variance) for scale-consistent GFEVD.
+      Built by src/22_build_extended_panel.py.
+  digital:
+    name: "Digital 2017-2026 (legacy 43-node)"
+    input: "data/processed/qvar_log_returns.parquet"
+    k: 43
+    desc: >
+      Legacy panel incl. BTC/ETH/ADA and pegged HKD/SAR; macro entered as
+      z-scored LEVELS (legacy choice, kept only for the crypto chapter).
+      Do NOT use for extended-sample inference.
+
+estimation:
+  tau: [0.05, 0.50]
+  quantile_grid: [0.05, 0.10, 0.15, 0.25, 0.50, 0.75, 0.85, 0.90, 0.95]
+  horizon: 20
+  step: 5
+  lags: 1
+  intercept: true
+  shrinkage: "auto"     # auto | none | fixed
+  shrink_lambda: 0.0    # used when shrinkage = fixed
+  rolling_window: 250
+  kernel_bandwidth: 150
+  cv_bandwidth_min: 50
+  cv_bandwidth_max: 300
+  cv_bandwidth_step: 25
+  converge_tol: 0.05    # grad-norm threshold for the convergence flag
+
+bootstrap:
+  block_size: 10
+  seed: 42
+  n_iter: 1000
+  engine_step: 200
+  engine_bandwidth: 150
+
+null_benchmark:
+  n_reps: 100
+  k_sweep: [5, 15, 25, 35, 38]
+  engine_bandwidth: 150
+
+gate:
+  digital_input: "data/processed/qvar_log_returns.parquet"
+  # Reference outputs (bit-perfect targets from the legacy binary):
+  rolling_t5: "qvar_rolling_results_t5_h20.csv"
+  rolling_t50: "qvar_rolling_results_t50_h20.csv"
+  kernel_t5: "results/kernel_qvar_full_results_t5_h20.csv"
+  kernel_t50: "results/kernel_qvar_full_results_t50_h20.csv"

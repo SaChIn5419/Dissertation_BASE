@@ -1,0 +1,46 @@
+{
+  "snapshot_date": "2026-09-02 20:15:49",
+  "file": "data/processed/qvar_log_returns_bloc5.parquet",
+  "sha256": "401c2d8fcd5c77f867cf99b1dfcca14ae0bac667b5bf69573fe7f87008dfe606",
+  "K": 5,
+  "factors": [
+    "North",
+    "South",
+    "Energy",
+    "Policy",
+    "GMB"
+  ],
+  "blocs": {
+    "F1_North": [
+      "EUR",
+      "GBP",
+      "JPY",
+      "AUD",
+      "CAD",
+      "CHF",
+      "SEK"
+    ],
+    "F2_South": [
+      "BRL",
+      "MXN",
+      "ZAR",
+      "TRY",
+      "KRW",
+      "INR",
+      "PLN"
+    ],
+    "F3_Energy": [
+      "Brent",
+      "EUA"
+    ],
+    "F4_Policy": [
+      "EPU",
+      "GCPU"
+    ],
+    "F5_GMB": [
+      "ICLN-XLE"
+    ]
+  },
+  "common_T": 4129,
+  "note": "Bloc5 observable FA-QVAR, free K/W, climate-policy centric (Policy=GCP U+EPU, GMB, Energy=Brent+EUA), z-scored"
+}

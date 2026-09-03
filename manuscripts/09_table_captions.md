@@ -1,33 +1,33 @@
 # Table Captions
 
-## Table 1. Data Universe and Bloc Design
+Mirrors the manuscript's Tables 1–6 (`manuscripts/DRAFT_paper_corrected.md`) and the corrected machine-readable tables (`results/publication/appendix_tables.csv/.tex`). Legacy captions from the uncorrected pipeline are superseded.
 
-This table classifies the variables into policy-energy, Global North, Global South, and digital-frontier blocs. Its purpose is to clarify the economic structure imposed on the empirical design.
+## Table 1. Baseline Connectedness (Extended Panel, H = 20)
 
-## Table 2. Stationarity Validation
+Reports the window-mean tail TCI (τ = 0.05), median TCI (τ = 0.50), the tail-amplification spread (t5 − t50), and the 300-replication block-bootstrap sampling distribution (mean, SD, 95% CI, P(spread ≤ 0)). Main statistical basis for the tail-amplification claim. Note: the CI brackets the bootstrap distribution (mean 32.45 pp); the empirical spread is +29.6 pp on the step-200-aligned series and +30.08 pp on the step-5 series.
 
-This table reports the Augmented Dickey-Fuller validation of the processed return and volatility matrices. It establishes that the modeled series are suitable for the connectedness framework.
+## Table 2. Quantile Smile (Descriptive TCI and Excess over the Mechanical Null)
 
-## Table 3. Bootstrap Inference for Tail Amplification
+For each tested quantile τ (0.05, 0.10, 0.15, 0.25, 0.50, 0.75, 0.85, 0.90, 0.95): step-5 descriptive TCI, column-permutation null TCI where tested, excess in pp, MC p-value, verdict, and the ESS/K identification ratio. Establishes the symmetric U-shaped smile and significant positive excess at every tested quantile.
 
-This table reports the bootstrap comparison between tail and median total connectedness, including the observed delta, confidence interval, and p-value. It forms the main statistical basis for the tail-amplification claim.
+## Table 3. Tail TCI Regime Model (τ = 0.05)
 
-## Table 4. Directional Spillover Rankings
+3-state Markov model on the weekly tail TCI: regime means, occupancies, expected durations, and persistence of the elevated regime (0.996). Shows amplification is a persistent regime (~82% occupancy, 272-week duration) rather than a transient spike.
 
-This table lists the largest net transmitters and receivers in the crisis network. It provides the directional hierarchy behind the visual network maps.
+## Table 4. Climate-Energy Wedge Tests (τ = 0.05)
 
-## Table 5. Community Detection Summary
+Per-window net directional wedge from EUA (carbon) and EUR toward the Global-South emerging-FX block: mean wedge, Newey–West HAC t-statistic, p-value, block-bootstrap 95% CI, and verdict, for the full sample and the post-2019 / 2021+ sub-samples. Documents the time-varying, attenuating nature of the channel.
 
-This table reports the number of detected communities, the stability statistics, and the permutation-test evidence that the network partition is non-random.
+## Table 5. Crypto-Hedging Experiment (Overlap Panel)
 
-## Table 6. Markov Regime Parameters
+TCI with and without BTC/ETH/ADA at τ = 0.05/0.50, the Δ in pp, and crypto's net directional role. Shows crypto is a semi-detached, internally-driven cluster that is not a tail driver.
 
-This table presents the regime-specific means, variances, and transition probabilities from the Markov switching model. Its goal is to show that amplification is persistent and regime-like.
+## Table 6. Horizon Re-validation (Corrected Engine)
 
-## Table 7. Robustness Summary
+TCI at τ = 0.05/0.50 across forecast horizons H ∈ {1, 5, 10, 20, 30}, with convergence and ESS notes (ADMM converged in 99.6% of τ=0.05 and 100% of τ=0.50 windows; window ESS = 249; tail ESS ≈ 19 at τ=0.05). Shows the median is flat for H ≥ 5 while the tail converges by H = 20.
 
-This table summarizes the exclusion, horizon, and quantile sensitivity results. It demonstrates that the core findings are not fragile to reasonable alternative specifications.
+---
 
-## Table 8. Green Wedge Evidence Summary
+## Appendix tables (corrected pipeline)
 
-This table should consolidate the dynamic wedge evidence: average spread, notable directional-flow statistics, and the relative importance of policy-node exclusion. Its purpose is to make clear that the Green Wedge is supported by multiple result layers rather than one chart alone.
+`results/publication/appendix_tables.csv/.tex` report the headline statistics: tail/median TCI, spread, bootstrap mean/CI/p, null excesses (+3.67/+40.29 pp), monthly TCI, macro source shares (daily vs monthly), and the crypto Δ. These are the machine-readable equivalents of Tables 1–6 and supersede any legacy table artifacts under `tables/`.

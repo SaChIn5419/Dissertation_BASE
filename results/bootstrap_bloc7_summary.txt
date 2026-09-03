@@ -1,0 +1,6 @@
+BLOC7 CORRECTED BOOTSTRAP K=7 W=250 step=50 block=250 B=300 seed 42
+Empirical t05 78.125 t50 28.803 spread 49.322
+Bootstrap mean 49.239 sd 1.517
+95% CI [46.222, 51.994]
+p-value (spread<=0) 0.0000
+Verdict SIGNIFICANT

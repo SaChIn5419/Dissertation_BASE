@@ -1,0 +1,52 @@
+{
+  "snapshot_date": "2026-09-02 20:26:38",
+  "file": "data/processed/qvar_log_returns_bloc7.parquet",
+  "sha256": "99f31e5fa871d07dd74a45fed3a16d0637d0f81cdf6d4dba75fe36d6805197cb",
+  "K": 7,
+  "factors": [
+    "North",
+    "South",
+    "Brent",
+    "EUA",
+    "Policy",
+    "ICLN",
+    "XLE"
+  ],
+  "blocs": {
+    "F1_North": [
+      "EUR",
+      "GBP",
+      "JPY",
+      "AUD",
+      "CAD",
+      "CHF",
+      "SEK"
+    ],
+    "F2_South": [
+      "BRL",
+      "MXN",
+      "ZAR",
+      "TRY",
+      "KRW",
+      "INR",
+      "PLN"
+    ],
+    "F3_Brent": [
+      "Brent"
+    ],
+    "F4_EUA": [
+      "EUA"
+    ],
+    "F5_Policy": [
+      "EPU",
+      "GCPU"
+    ],
+    "F6_ICLN": [
+      "ICLN"
+    ],
+    "F7_XLE": [
+      "XLE"
+    ]
+  },
+  "common_T": 4129
+}

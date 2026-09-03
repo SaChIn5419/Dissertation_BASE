@@ -1,0 +1,31 @@
+{
+  "snapshot_date": "2026-09-02 20:02:40",
+  "download_window": "2010-01-01->2026-01-30",
+  "file": "data/processed/qvar_log_returns_GB21.parquet",
+  "sha256": "9b56a285704c4290f570f9b39a569f09394fc01396a59ceba146af2e7ee03df6",
+  "K": 21,
+  "nodes": [
+    "AUD",
+    "BRL",
+    "Brent",
+    "CAD",
+    "CHF",
+    "EPU",
+    "EUA",
+    "EUR",
+    "GBP",
+    "ICLN",
+    "INR",
+    "JPY",
+    "KRW",
+    "MXN",
+    "PLN",
+    "SEK",
+    "TNX",
+    "TRY",
+    "VIX",
+    "XLE",
+    "ZAR"
+  ],
+  "note": "GB21 7N+7S+4Nexus+3Proxies SEK+INR, W750 target, z-scored"
+}
