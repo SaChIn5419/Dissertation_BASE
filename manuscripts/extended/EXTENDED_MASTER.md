@@ -248,15 +248,33 @@ Retained as a placebo: on the $K=7$ bloc the crypto-augmented system shows no in
 
 ---
 
-## 7. Discussion (to follow)
+## 7. Discussion
+
+### 7.1 What the results do and do not establish
+
+The bloc estimates establish that the currency system, once reduced to five interpretable factors, is markedly more connected in the tails than at the median, symmetrically, and persistently. At $W=250$ the $K=7$ spread is $49.37$pp with a $95\%$ interval $[46.22,51.99]$ that excludes zero by more than fifteen standard errors, and the $K=5$ $51.95$pp is within that interval. The $38$-node $30.07$pp spread is not contradictory; it is the same excess compressed by a $97.4\%$ ceiling. What the results do not establish is directional causality in the structural sense. The wedges are net spillovers under a Cholesky ordering with the policy block first: $ICLN\to South$ $+2.30$ and $XLE\to South$ $+1.94$ survive the post-$2021$ split, but $Policy\to South$ $-1.97$ and $EUA\to South$ $-0.28$ are centred at zero. The correct reading is therefore narrower: green and brown equity premia spill to emerging currencies in the tails, while newspaper-based policy uncertainty and the carbon price do not, at least not in a form that survives $2021$.
+
+### 7.2 Why the observable bloc was the right extension
+
+The $38$-node panel was kept for the currency diagram, but it is not defensible for tail inference at $W=250$ ($ESS/K=0.50$). Averaging thirty-eight $z$-scored series into five bloc means preserves all information, leaves the volume heuristic intact, and renders the identification ratio adequate ($3.8$ at $K=5$, $2.71$ at $K=7$) without discarding nodes. Splitting Energy into $Brent$ and $EUA$ and $GMB$ into $ICLN$ and $XLE$ for $K=7$ is the minimal disaggregation that lets the data speak to the green versus brown question, and the $51.95$ versus $49.37$ spread shows the cost is negligible. The alternative - expanding the window to $W=750$ or $1000$ for $K=21$ ($1.76$ and $2.35$) - preserves nodes but smooths over the very breaks ($2019$ green vintage) the kernel was meant to localise. The bloc keeps $W=250$ and therefore keeps timing.
+
+### 7.3 Policy implications
+
+If the estimated network is taken at face value, two implications follow, both modest. First, hedging South exposure at the median understates tail risk by roughly fifty points of connectedness; a median-based hedge ratio will be short volatility in the tails. Second, the green-minus-brown equity premium is a more informative conditioning variable for South tail risk than the carbon price or policy-uncertainty indices. Neither implication supports a claim that carbon pricing itself transmits to emerging currencies in our sample. For a central bank or debt office, the practical use is surveillance: the bloc tail spread is a compact, daily, real-time indicator of state-dependent synchronization, not a forecast of a specific policy's effect.
+
+### 7.4 Contribution to the literature
+
+The paper contributes a validated pipeline for high-dimensional QVAR-GFEVD where effective sample, window overlap and kernel look-ahead are made explicit, and a substantive finding that the quantile smile survives the removal of mechanical saturation once dimension is reduced. It does not contribute a new identification of climate-policy shocks; that remains an open task for which the $K=7$ bloc with $Känzig$ or $OECD$ shocks and a true $m=22$ MIDAS is the natural next step.
 
 ---
 
-## 7. Discussion (to follow)
+## 8. Conclusion, Limitations and Next Steps
 
----
+The international currency system is more connected in both tails than at the median, and the elevation is not a high-dimensional artefact once the system is reduced to an observable five- or seven-factor bloc. On the $K=7$ bloc at $W=250$, tail connectedness is $78.16\%$ at $\tau=0.05$ and $77.12\%$ at $\tau=0.95$ versus $28.78\%$ at the median, a spread of about fifty points that is significant under a $250$-day block bootstrap and stable across horizons $5$ to $30$ and across one-sided and two-sided kernels ($\Delta -0.02$pp at the tail). Green equity spills to the South in the tails ($+2.30$pp) slightly more than brown equity ($+1.94$pp); policy uncertainty and the carbon price do not.
 
-## 8. Conclusion, Limitations and Next Steps (to follow)
+**Limitations** are threefold. First, even $K=7$ at $W=250$ is parsimonious; $K=38$ tail inference remains thin and is reported only as an excess diagnostic. Second, all FX enter as $XXXUSD$ log-returns and row-normalised GFEVD forces a floor ($80\%$ at $K=5$); a $EUR$-numeraire robustness is the natural $JEL$ $F31$ check. Monthly policy indices are averaged to daily in the bloc - honest but still a form of temporal aggregation that a true MIDAS would improve. Third, directional statements are Cholesky-ordered net spillovers, not identified shocks, and the post-$2021$ subsample is about $202$ windows.
+
+**Next steps** are therefore: a $EUR$-numeraire re-estimation, a true $m=22$ MIDAS $Känzig$ carbon-surprise specification for the policy block, and an out-of-sample exercise that tests whether conditioning on the bloc tail spread improves South tail-risk forecasts relative to a median-only baseline. The code and frozen vintages to do so are in `data/processed/bloc7_snapshot_manifest.json` and the `R 4.3.3` pipeline.
 
 ---
 
