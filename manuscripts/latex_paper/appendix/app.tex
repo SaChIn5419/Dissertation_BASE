@@ -1,0 +1,67 @@
+% Appendix: time-series figures, panel dictionary, stationarity, audit.
+
+\section*{Appendix}
+\label{sec:appendix}
+
+This appendix collects the rolling and one-sided time-series visualizations (Figures~\ref{fig:a1}--\ref{fig:a2}), the underlying panel dictionary and stationarity diagnostics (Tables~\ref{tab:a1}--\ref{tab:a2}), and the numerical reproducibility audit (Table~\ref{tab:a7}). Tables A3--A6 (alternative standardization; window-length grid; policy aggregation; five-factor GMB) are additional empirical sensitivity analyses and were not computed for the present manuscript.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/FigA1_tci_time}
+\caption{Rolling TCI through time at $\tau=0.05/0.50/0.95$ (776 windows, step 5). Temporal visualization of the estimates in Table~\ref{tab:smile}; not a test of whether synchronization is crisis-driven.}
+\label{fig:a1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/FigA2_one_vs_rolling_time}
+\caption{One-sided vs rolling TCI at $\tau=0.05$ through time. Evaluation grids differ (839 one-sided dates vs 776 rolling windows).}
+\label{fig:a2}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Underlying 38-variable panel (groups). Built by \texttt{src/22\_build\_extended\_panel.py}.}
+\label{tab:a1}
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+Group & Series & Source \\
+\midrule
+G10 FX (10) & EUR, GBP, JPY, CHF, AUD, CAD, & Yahoo \texttt{\{C\}USD=X} \\
+& NZD, SEK, NOK, DKK log-returns & \\
+EM FX (20) & INR, BRL, ZAR, IDR, MXN, TRY, CNY, & Yahoo \texttt{\{C\}USD=X} \\
+& SGD, KRW, TWD, MYR, THB, PHP, CLP, & \\
+& COP, PEN, HUF, PLN, CZK, ILS (pegs excl.) & \\
+Energy & Brent, NatGas log-returns & \texttt{BZ=F}, \texttt{NG=F} \\
+Carbon/vol & EUA log-return, VIX & \texttt{KE=F}, \texttt{\^{}VIX} \\
+Policy (monthly) & CCI, GCPU, EPU, GPR, $\Delta\log(x+1)$ & Excel vintages \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Stationarity. ADF tests on all 38 extended-panel log-returns (\texttt{results/adf\_test\_ext2010\_log\_returns.csv}): unit root rejected at 5\% for 38/38 series (maximum reported p-value $< 0.001$, N$\approx$4190). Bloc7 factors are cross-sectional means of stationary inputs.}
+\label{tab:a2}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Numerical reproducibility audit. Display convention: two decimals by truncation; calculations use unrounded values.}
+\label{tab:a7}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l p{3.4cm} p{2.6cm} p{2.8cm} p{3.6cm}}
+\toprule
+Object & Code & K/W/H/$\tau$ & Headline & Output file \\
+\midrule
+Smile 9 taus & \path{scripts/R/run_bloc7.R} & 7/250/20, 9 taus & 78.16/28.78/77.12 & \path{bloc7_bloc7_t*_h20.csv} \\
+Wedges & \path{src/40_wedge_bloc7.R} & 7/250/20, $\tau{=}.05$ & ICLN $+2.30$, Policy $-1.97$ & \path{wedge_bloc7_summary.csv} \\
+Spread boot. & \path{src/38_bootstrap_bloc7.R} & B=300, blk 250, step 50 & 49.239 [46.22,51.99] & \path{bootstrap_bloc7.csv} \\
+Permutation & \path{src/39_null_bloc7.R} & K=7, $\tau{=}.05$ & $\approx$60 & record \\
+One-sided & \path{scripts/R/run_bloc7_kernel.R} & h=150, $\tau{=}.05$ & 78.19 & \path{kernel_bloc7_one_*_one.csv} \\
+Horizon & record & H=1\ldots30 & plateau H$\geq$5 & \S\ref{sec:horizonres}, Tab.~\ref{tab:robust} \\
+\bottomrule
+\end{tabular}
+\end{table}

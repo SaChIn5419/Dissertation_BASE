@@ -1,0 +1,77 @@
+% Sections 1-2: Introduction; Literature and Conceptual Background.
+% Content source of truth: Manuscript_Bloc7_Full.md. No result or value changed.
+
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The empirical puzzle}
+\label{sec:puzzle}
+
+At the conditional median, the seven-factor system appears moderately connected: total connectedness is 28.78\% ($K=7$, $W=250$, 776 windows). In extreme conditional states the same system shows 78.16\% at $\tau=0.05$ and 77.12\% at $\tau=0.95$, with a lower-tail minus median spread of 49.37 percentage points and an upper-tail spread of 48.33pp, numerically similar within 1.04pp. The estimated lower-tail spread is highly stable under dependence-preserving block resampling (95\% CI [46.22,51.99]). A central-state connectedness measure therefore substantially understates the degree of cross-market dependence observed in extreme states, by about fifty points on the TCI scale.
+
+What makes this pattern puzzling rather than merely large is its shape. Dependence is modest around the conditional center and dramatically higher in both tails, and the two tails are numerically close. The question is whether that shape reflects a genuine change in the dependence architecture across the conditional distribution --- and, if so, whether it reflects uniform directional transmission from a dominant source or something more selective. The estimates in this section cannot answer the second question; the directional decomposition later in Section~\ref{sec:results} is designed for it, and its answer redirects the interpretation.
+
+\subsection{Why average connectedness is insufficient}
+\label{sec:meaninsuf}
+
+A conventional conditional-mean VAR characterizes average conditional dynamics. The quantile specification instead allows the estimated dynamics --- and therefore the resulting connectedness measure --- to vary across the conditional distribution. That flexibility is the point of the exercise, but it carries a cost: the effective tail information per node declines as system dimension rises at fixed window length.
+
+At $W=250$, the diagnostics record a mean below-plane count of 19.0 observations per window at $K=38$ (0.50 per node, verdict THIN), versus an extrapolated 2.71 per node at $K=7$ under the assumption of a comparable below-plane count --- thin in absolute terms (a rough $\tau\cdot\ESS$ expectation gives about 1.8 tail observations per node), but materially greater than the thirty-eight-variable system. We report this effective-sample-per-node diagnostic throughout as a comparative design diagnostic, not as a threshold that certifies adequacy; no published threshold does that. The practical consequence is direct: at $K=38$ the equal-share benchmark implied by row normalization already stands at 97.37\% (versus 85.71\% at $K=7$), leaving almost no room to interpret the raw level without an empirical benchmark. The paper therefore treats the broad $K=38$ system as a diagnostic and uses the economically aggregated seven-factor system as the primary specification, reporting the column-permuted benchmark alongside every headline level.
+
+\subsection{Research questions}
+\label{sec:rqs}
+
+The primary question is whether the architecture of dependence changes in extreme conditional states. Two secondary questions follow. First, is the increase similar across adverse and favorable states --- that is, does the upper tail resemble the lower tail? Second, does high system-wide connectedness imply uniform directional transmission from North or policy into emerging-market currencies, or is directional dependence selective? Empirically, this means estimating $\TCI(\tau)$ across nine quantiles (0.05, 0.10, 0.15, 0.25, 0.50, 0.75, 0.85, 0.90, 0.95) and directional wedges $W_{A\to South}$ for six candidate transmitters.
+
+\subsection{Literature gap}
+\label{sec:litgap}
+
+Existing connectedness studies establish that dependence can vary across the conditional distribution \citep{ando2022quantile,chatziantoniou2021interest,diebold2012better,diebold2014network}. What those studies leave room for --- the problem this paper confronts --- is a joint treatment of effective sample per node when the system is high-dimensional, the dimension dependence of the uniform-share benchmark ($100(1-1/K)$), real-time dating without future information (one-sided versus two-sided localization), and the distinction between system-wide synchronization and directional transmission within an energy-transition setting. Each of these has been noted separately; their joint consequence for interpreting tail connectedness has received less attention, and it is that joint consequence that determines whether a large tail estimate is economically informative.
+
+\subsection{Contributions}
+\label{sec:contrib}
+
+This paper makes three contributions. First, an empirical one: extreme-state synchronization is dramatically higher than central-state connectedness --- 78.16\% at $\tau=0.05$ and 77.12\% at $\tau=0.95$ against 28.78\% at the median --- and approximately symmetric across the two tails in a descriptive sense. Second, a measurement one: tail connectedness must be interpreted jointly with effective sample per node, system dimension, the uniform-share benchmark implied by row normalization, and a dependence-destroying empirical benchmark. The economically aggregated seven-factor system reports the uniform-share benchmark (85.71\%) and the effective-sample-per-node diagnostic ($\approx$2.7 below-plane observations per node, extrapolated --- materially better conditioned than $K=38$, not well-powered in an absolute sense) explicitly, while in the broader thirty-eight-variable system (benchmark 97.37\%, 0.50 per node, verdict THIN) the raw level of 92.56 is difficult to interpret in isolation without the empirical benchmark. Third, an interpretive one: high system-wide connectedness does not imply a single directional source --- the lower-tail directional structure is selective, with positive ICLN/XLE/Brent wedges and no evidence for positive North/Policy/EUA dominance in the tested specification. Practically, the one-sided estimates can be computed using only contemporaneously available and historical observations --- a potential monitoring use we discuss without claiming forecasting ability the design does not test.
+
+\subsection{Main findings}
+\label{sec:findings}
+
+System-wide connectedness is 28.78\% at the conditional median, 78.16\% at the lower tail and 77.12\% at the upper tail --- remarkably similar numerically across tails --- with a lower-tail spread of 49.37pp that is highly stable under block resampling (95\% CI [46.22,51.99]; fewer than 1 in 301 resamples produced a non-positive spread). The one-sided kernel estimate (78.19\%) essentially coincides with the rolling estimate (78.16\%), and estimates are flat from $H=5$ through $H=30$, so neither real-time dating nor the $H=20$ horizon drives the finding. Directionally, clean-energy equity (ICLN, $+2.30$) and conventional-energy equity (XLE, $+1.94$) and Brent ($+0.80$) exhibit positive directional connectedness toward South, while the estimated North ($-0.97$) and Policy ($-1.97$) wedges are negative, with confidence intervals entirely below zero --- providing no evidence for positive directional dominance in the hypothesized directions and indicating stronger reverse asymmetry in this specification. Carbon allowance exposure (EUA, $-0.28$) shows no evidence for positive directional connectedness.
+
+\subsection{Practical relevance}
+\label{sec:relevance}
+
+A central-state connectedness measure substantially understates extreme-state dependence --- by about fifty points on the TCI scale --- with potential implications for stress testing and systemic-risk monitoring. Because the one-sided estimates coincide with the rolling ones and the horizon profile is flat, the statistic can be computed using only contemporaneously available and historical observations --- that is, using information through the evaluation-day close, computable after the close on day $t$ for a day-$t+1$-ahead decomposition. We do not claim it works as a real-time monitoring indicator in any applied sense --- that is an application proposition the design does not test --- nor an actual portfolio consequence: no hedging or forecasting exercise is performed, so any use beyond monitoring remains a hypothesis for further work.
+
+\section{Literature and Conceptual Background}
+\label{sec:lit}
+
+\subsection{Financial integration and connectedness}
+\label{sec:lit-dy}
+
+The Diebold-Yilmaz framework made system-wide connectedness measurable at the conditional mean: an order-invariant generalized forecast-error variance decomposition, row-normalized so that each variable's forecast-error variance shares sum to one, aggregated into a single total connectedness index \citep{diebold2012better,diebold2014network}. Subsequent work extended the apparatus while retaining the mean focus. For our purposes, the relevant feature of this literature is not any single estimate but the measurement logic itself --- variance shares that must sum to one mechanically bound the resulting index, a property Section~\ref{sec:rownorm} makes explicit.
+
+\subsection{Emerging-market exposure to global financial conditions}
+\label{sec:lit-em}
+
+A parallel literature studies emerging-market currencies as receivers of global financial conditions, with developed-market currencies as the candidate transmitters. We follow that structure by aggregating seven G10 crosses into a North developed-market FX bloc and seven emerging crosses into a South receiver bloc. The blocs are economically motivated --- they map directly onto the North-to-South financial-conditions direction the literature emphasizes --- and the directional wedges in Section~\ref{sec:results} test, rather than assume, whether that hypothesized direction holds in the tails.
+
+\subsection{Energy and commodity channels}
+\label{sec:lit-energy}
+
+Energy enters through two distinct exposures that the literature treats differently: physical crude-oil prices (Brent), which matter for commodity-exporting South currencies such as BRL, ZAR, and MXN, and conventional-energy equity (XLE), which prices the same sector through listed firms. Keeping them separate matters because a commodity-cost channel and an equity-repricing channel need not behave alike in extreme states; the estimates allow them to differ, and they do.
+
+\subsection{Climate-transition and carbon-market channels}
+\label{sec:lit-climate}
+
+Climate-transition channels enter through the carbon allowance price (EUA, a regulatory price), clean-energy equity (ICLN, a market exposure to transition opportunity), and newspaper-based policy uncertainty (EPU and GCPU). P{\'a}stor et al.'s Green-Minus-Brown logic motivates contrasting clean against conventional energy equity \citep{pastor2021sustainable,pastor2022dissecting}. Identified-shock designs such as \citet{kanzig2021macroeconomic}, who identifies an oil-supply news shock from high-frequency moves around OPEC announcements, represent the kind of structural identification this paper does not attempt: Brent enters here as an observed market price and the Policy factor as an uncertainty exposure, not as externally identified structural shocks. That distinction --- observed market exposure versus identified structural shock --- is the boundary of what the wedge estimates can support, and Section~\ref{sec:notestab} states the limitation directly.
+
+\subsection{Distributional/state-dependent connectedness}
+\label{sec:lit-dist}
+
+\citet{ando2022quantile} and \citet{chatziantoniou2021interest} extended connectedness to quantiles and documented that tail connectedness exceeds median connectedness. Those results establish the phenomenon this paper investigates. What they leave room for --- and what Sections~\ref{sec:methods}--\ref{sec:design} supply --- is an explicit accounting of effective sample per node, of the dimension-dependent uniform-share benchmark that makes high-$K$ raw levels difficult to interpret in isolation, and of real-time dating without future information.
+
+\subsection{Research gap}
+\label{sec:gap}
+
+The resulting gap is a joint one. The literature has established that dependence can vary across the conditional distribution, but it has given less attention to the combined problem of measuring that variation with adequate effective sample, interpreting a bounded statistic whose uniform-share benchmark moves with dimension, dating it in real time, and distinguishing system-wide synchronization from directional transmission. Each element exists somewhere in the literature; their joint consequence for whether a large tail estimate is economically informative is what remains difficult to judge, and it is that judgment this paper tries to make rigorous. We bring these measurement issues together in a single empirical design and show why they matter for interpreting the observed tail estimates.

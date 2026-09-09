@@ -1,0 +1,33 @@
+% Table 4: robustness and dimensionality (two panels).
+
+\begin{table}[htbp]
+\centering
+\caption{Robustness and dimensionality. (a) Localization and horizon (tail $\tau=0.05$; median $\tau=0.50$). (b) Dimensionality (lower-tail TCI). The horizon grid covers headline tail levels; it does not test the spread at each horizon.}
+\label{tab:robust}
+\begin{tabular}{lcc}
+\toprule
+Specification & $\tau=0.05$ & $\tau=0.50$ \\
+\midrule
+Rolling $W=250$ & 78.16 & 28.78 \\
+One-sided kernel $h=150$ & 78.19 & 30.16 \\
+\bottomrule
+\end{tabular}
+\\[6pt]
+\begin{tabular}{lccccc}
+\toprule
+$H$ & 1 & 5 & 10 & 20 & 30 \\
+\midrule
+TCI $\tau=0.05$ & 76.00 & 78.07 & 78.11 & 78.16 & 78.12 \\
+\bottomrule
+\end{tabular}
+\\[6pt]
+\begin{tabular}{lccc}
+\toprule
+System & Observed & Column-permuted & Uniform-share benchmark \\
+\midrule
+$K=5$ & 68.99 & Not computed & 80.00 \\
+$K=7$ & 78.16 & $\approx$60 & 85.71 \\
+$K=38$ & 92.56 & 88.88 & 97.37 \\
+\bottomrule
+\end{tabular}
+\end{table}

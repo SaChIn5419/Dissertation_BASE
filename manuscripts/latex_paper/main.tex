@@ -1,0 +1,91 @@
+% State-Dependent Synchronization and Selective Directional Connectedness
+% Fresh paper project. Legacy artifacts (DRAFT_paper.tex, latex_thesis/) untouched.
+\documentclass[11pt,a4paper]{article}
+
+% --- encoding / fonts (journal-agnostic serif) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- math ---
+\usepackage{amsmath,amssymb,amsthm}
+
+% --- graphics / tables ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,margin=10pt}
+
+% --- references ---
+\usepackage[round,authoryear,sort]{natbib}
+\bibliographystyle{plainnat}
+
+% --- layout ---
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\usepackage{footmisc}
+
+% --- notation shortcuts (paper-local only) ---
+\newcommand{\TCI}{\mathrm{TCI}}
+\newcommand{\ESS}{\mathrm{ESS}}
+
+\title{State-Dependent Synchronization and Selective Directional Connectedness:\\
+Quantile Evidence from North--South Currencies and Energy-Transition Markets}
+\author{Sachin D B\\
+{\small MSc Economics, Dr~B~R Ambedkar School of Economics University, Bangalore, Karnataka}\\
+{\small\texttt{dbsachin21@gmail.com}}}
+\date{\today}
+
+\begin{document}
+
+% ---- p1: standalone professional title page ----
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\LARGE\bfseries State-Dependent Synchronization and Selective Directional Connectedness:\\[0.3cm]
+Quantile Evidence from North--South Currencies and Energy-Transition Markets\par}
+\vspace{0.8cm}
+{\large\rule{0.55\textwidth}{0.6pt}\par}
+\vspace{1.0cm}
+{\Large Sachin D B\par}
+\vspace{0.4cm}
+{\large MSc Economics, Dr~B~R Ambedkar School of Economics University,\\ Bangalore, Karnataka\par}
+\vspace{0.4cm}
+{\normalsize\texttt{dbsachin21@gmail.com}\par}
+\vfill
+{\large \today\par}
+\end{titlepage}
+
+% ---- p2: abstract, keywords, JEL ----
+\begin{abstract}
+\noindent We study whether connectedness among North--South foreign exchange, energy, carbon, policy uncertainty, and clean/conventional energy equity markets remains stable across the conditional return distribution or changes substantially in extreme conditional states. On a daily seven-factor system, total connectedness is 28.78\% at the conditional median, 78.16\% at $\tau=0.05$ and 77.12\% at $\tau=0.95$, numerically similar within 1.04pp. The lower-tail minus median spread is 49.37 percentage points (95\% CI [46.22,51.99] from dependence-preserving block resampling). The upper-tail spread is 48.33pp. The one-sided kernel gives 78.19\% at $\tau=0.05$ versus rolling 78.16\%. Directional wedges show no evidence for positive North$\to$South ($-0.97$ [$-1.43$,$-0.67$]) or Policy$\to$South ($-1.97$ [$-2.47$,$-1.37$]) dominance; the estimated wedges are negative, with confidence intervals entirely below zero, indicating stronger reverse asymmetry in this specification. In contrast, clean-energy equity ICLN$\to$South $+2.30$ [1.86,2.66], conventional-energy equity XLE$\to$South $+1.94$ [1.50,2.39] and Brent$\to$South $+0.80$ [0.42,1.15] exhibit positive directional connectedness toward South, with ICLN and XLE persisting post-2021. Carbon allowance EUA$\to$South $-0.28$ [$-0.62$,0.10] shows no evidence for positive directional connectedness. The results indicate pronounced state-dependent synchronization that is similar across tails and highly stable under dependence-preserving resampling, but high system-wide connectedness does not imply uniform directional transmission; directional dependence is selective.
+\end{abstract}
+
+\noindent\textbf{Keywords:} quantile connectedness; state-dependent synchronization; time-varying connectedness; climate policy uncertainty; clean-energy equity; conventional-energy equity; carbon markets\\
+\textbf{JEL:} C32, C58, F31, G15, Q54
+\newpage
+
+\tableofcontents
+\newpage
+
+\input{sections/front}
+\input{sections/middle}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/robust}
+\input{sections/back}
+
+\bibliography{refs}
+
+\appendix
+% Appendix exhibits numbered A.1, A.2, ... (draft-manuscript labels A1/A2/A7 map to A.1/A.2/A.3).
+\setcounter{figure}{0}\renewcommand{\thefigure}{A.\arabic{figure}}
+\setcounter{table}{0}\renewcommand{\thetable}{A.\arabic{table}}
+\input{appendix/app}
+
+\end{document}

@@ -1,0 +1,49 @@
+% Section 7: Main Results.
+
+\section{Main Results}
+\label{sec:results}
+
+\subsection{Extreme-state synchronization and the tail--median spread}
+\label{sec:smile}
+
+Figure~\ref{fig:smile} shows a pronounced U-shaped connectedness profile: TCI falls from 78.16 at $\tau=0.05$ to 28.78 at the conditional median before rising to 77.12 at $\tau=0.95$. The corresponding nine-quantile estimates are reported in Table~\ref{tab:smile}. The lower-tail--minus-median spread is 49.37pp (upper-tail 48.33pp), highly stable under dependence-preserving block resampling: mean 49.239, SD 1.51, 95\% CI [46.22,51.99], with fewer than 1 in 301 resamples producing a non-positive spread (Figure~\ref{fig:levels}). Estimation is at $K=7$, $W=250$, 776 windows throughout.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/Fig1_smile}
+\caption{Connectedness smile. Total connectedness is lowest near the conditional median and rises sharply toward both tails. The lower and upper tails are numerically close, but no formal symmetry test is performed. Bloc7, $K=7$, $W=250$, $H=20$.}
+\label{fig:smile}
+\end{figure}
+
+\input{tables/tab2}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/Fig2_levels_spread}
+\caption{Magnitude and stability. (A) TCI at the median (28.78) and the two tails (78.16, 77.12). (B) Lower-tail--median spread: observed 49.37pp (dot) with 95\% interval [46.22,51.99] from dependence-preserving block resampling ($B=300$, bootstrap mean 49.239); reported as resampling stability, not a null-centered test.}
+\label{fig:levels}
+\end{figure}
+
+\subsection{The shape of the smile across nine quantiles}
+\label{sec:shape}
+
+Across the full quantile grid the profile is 78.16 (0.05), 71.62 (0.10), 63.64 (0.15), 45.89 (0.25), 28.78 (0.50), 46.82 (0.75), 63.19 (0.85), 70.58 (0.90), 77.12 (0.95): connectedness rises monotonically moving from the median toward either tail. The two tails are numerically close (78.16 vs 77.12, diff 1.04pp) --- an order of magnitude smaller than the $\sim$49pp elevation above the median. That closeness is described as a descriptively symmetric U-shaped profile, not as formal statistical equality: no test of $\TCI_{0.05} = \TCI_{0.95}$ is performed.
+
+\subsection{Synchronization versus directional transmission}
+\label{sec:synchdir}
+
+High system-wide connectedness (TCI 78.16) does not imply uniform directional dominance. The directional wedge $W_{A\to South}=\theta_{South,A}-\theta_{A,South}$ asks whether dependence is asymmetric in direction $A\to South$, which is a different question from TCI. Figure~\ref{fig:wedges} plots all six wedges.
+
+\subsection{Selective energy-market directional connectedness}
+\label{sec:selective}
+
+At the lower tail ($\tau=0.05$), ICLN$\to$South exhibits positive directional connectedness $+2.30$ [1.86,2.66] ($p<0.001$, $B=1000$, fewer than 1/1001 non-positive, one-sided $H_0{:}\ {\leq}0$) post $+2.47$ [1.87,3.01]; XLE$\to$South $+1.94$ [1.50,2.39] $p<0.001$ ($B=1000$) post $+1.75$ [1.18,2.31]; Brent$\to$South $+0.80$ [0.42,1.15] $p<0.001$ ($B=1000$) post $+0.73$ [0.04,1.53] $p=0.021$ --- physical crude-oil market exhibits positive directional connectedness of smaller magnitude. The estimated Policy$\to$South wedge is negative ($-1.97$ [$-2.47$,$-1.37$], one-sided $H_0{:}E(W)\leq0$ $p=1.000$, $B=1000$ block 50), with a confidence interval entirely below zero, providing no evidence for positive directional dominance in the hypothesized Policy$\to$South direction. The negative Policy$\to$South wedge indicates reverse asymmetry in the generalized decomposition, but that asymmetry may partly reflect the monthly-to-daily construction of the Policy factor; it therefore should not be interpreted as evidence of economically meaningful South-to-Policy transmission. The estimated North$\to$South wedge is negative ($-0.97$ [$-1.43$,$-0.67$], one-sided $H_0{:}E(W)\leq0$ $p=1.000$), with a confidence interval entirely below zero, providing no evidence for positive directional dominance in the hypothesized North$\to$South direction and indicating stronger reverse asymmetry in this specification. EUA$\to$South $-0.28$ [$-0.62$,0.10] $p=0.922$ shows no evidence for positive.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/Fig3_wedges}
+\caption{Lower-tail directional wedges, $\tau=0.05$. Wedge to South in percentage points with 95\% block-bootstrap intervals ($B=1000$). The hollow marker (EUA) denotes an interval crossing zero. Order-invariant generalized FEVD; no Cholesky step.}
+\label{fig:wedges}
+\end{figure}
+
+\input{tables/tab3}

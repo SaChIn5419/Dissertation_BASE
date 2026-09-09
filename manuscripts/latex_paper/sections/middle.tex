@@ -1,0 +1,86 @@
+% Sections 3-4: Conceptual Framework; Data and System Construction.
+
+\section{Conceptual Framework}
+\label{sec:concept}
+
+\subsection{Central-state dependence}
+\label{sec:central}
+
+Around the conditional median ($\tau=0.50$), estimated system-wide connectedness is 28.78\%. We interpret this as the system's ordinary-integration regime: cross-market forecast-error dependence exists but leaves considerable segmentation, in the sense that own-variable shares dominate the decomposition. This is a description of the estimate, not a structural claim about market integration.
+
+\subsection{Extreme-state synchronization}
+\label{sec:extreme}
+
+In extreme conditional states ($\tau=0.05$ and $\tau=0.95$), estimated connectedness rises to 78.16\% and 77.12\% --- dramatically higher system-wide connectedness than at the center. The two tail estimates are remarkably similar numerically (within 1.04pp), which we describe as a descriptively symmetric U-shaped profile; no formal symmetry test is performed, so symmetry itself remains a hypothesis. We interpret the elevation as extreme-state synchronization: a state in which forecast errors comove broadly rather than segment by market.
+
+\subsection{System-wide connectedness versus directional transmission}
+\label{sec:sysvsdir}
+
+Total connectedness answers how interconnected the system is in a given conditional state. The directional wedge, $W_{A\to South} = \theta_{South,A} - \theta_{A,South}$, answers the different question of whether dependence is asymmetric in a particular direction. High values of the first do not logically imply large values of the second: an entire system can become highly synchronized with no single source dominating any particular receiver. That logical independence is the paper's central conceptual distinction, and it is introduced here precisely so the directional results cannot be misread as a corollary of the smile. The four objects this requires keeping distinct --- system-wide connectedness, directional asymmetry, the empirical dependence benchmark, and the uniform-share benchmark --- are collected in the conceptual schematic below.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/FigS_schematic}
+\caption*{Conceptual schematic: four distinct objects. TCI: system-wide connectedness. $W(A\to South)$: directional asymmetry. Observed-minus-permuted: empirical dependence benchmark. $100(1-1/K)$: uniform-share benchmark.}
+\label{fig:schematic}
+\end{figure}
+
+\subsection{Expected transmission channels}
+\label{sec:channels}
+
+Ex ante, the natural candidates were North funding conditions and policy uncertainty spilling toward South. The estimates do not support positive dominance in either hypothesized direction; both wedges are negative with confidence intervals entirely below zero, indicating stronger reverse asymmetry in this specification. What does show positive directional connectedness toward South is clean-energy equity ($+2.30$, persisting at $+2.47$ post-2021), conventional-energy equity ($+1.94$, $+1.75$ post-2021), and Brent ($+0.80$) --- while carbon allowance exposure shows none ($-0.28$). These directional patterns are order-invariant net spillover estimates from the generalized decomposition, not identified structural effects.
+
+\subsection{Empirical propositions}
+\label{sec:props}
+
+Four empirical propositions organize the analysis. P1 (state dependence): connectedness is not constant across the conditional distribution. P2 (tail similarity): extreme-state estimates are numerically similar across tails --- a descriptive proposition, since no formal equality test is performed. P3 (synchronization versus transmission): high system-wide connectedness does not imply uniform North- or Policy-to-South transmission. P4 (selective channels): within the lower-tail synchronized state ($\tau=0.05$), clean-energy, conventional-energy, and crude-oil exposures exhibit positive directional connectedness toward South. P1--P2 concern the smile; P3--P4 concern what the smile does and does not mean directionally.
+
+\section{Data and System Construction}
+\label{sec:data}
+
+\subsection{North FX bloc}
+\label{sec:north}
+
+The North bloc is the row mean of seven G10 log-returns (EUR, GBP, JPY, AUD, CAD, CHF, SEK), each z-scored before averaging and the average re-standardized afterward. These seven currencies were on one side of roughly 80\% of global FX transactions in the 2022 BIS survey (EUR 30.5\%, JPY 16.7\%, GBP 12.9\%, AUD 6.4\%, CAD 6.2\%, CHF 5.2\%, SEK 2.2\%), so the bloc mean is a liquid-market average, not an exotic selection \citep{bis2022otc}. Its role in the system is the North developed-market FX bloc: the candidate source of North-to-South financial conditions. Whether it actually transmits in the tails is tested, not assumed. All fourteen FX series are Yahoo Finance \texttt{\{C\}USD=X} closes --- US dollars per unit of foreign currency --- log-returned without sign adjustment, so a positive return is foreign-currency appreciation against the dollar on every series and each bloc mean has a uniform economic direction. A common dollar move therefore shifts all constituents the same way; the dollar-denomination floor this imposes is stated in Limitations rather than assumed away.
+
+\subsection{South FX bloc}
+\label{sec:south}
+
+The South bloc is the row mean of seven emerging-market log-returns (BRL, MXN, ZAR, TRY, KRW, INR, PLN), constructed identically. It spans Latin America, EMEA, Asia, and emerging Europe by design, so that no single region drives the receiver side. Its role is the designated receiver in every directional wedge: each wedge asks whether a given source shows positive directional connectedness toward this bloc.
+
+\subsection{Brent}
+\label{sec:brent}
+
+Brent is the log-return on front-month crude (\texttt{BZ=F}), z-scored. It represents physical crude-oil market exposure --- the commodity-cost channel relevant to South exporters such as BRL, ZAR, and MXN. It is kept separate from energy equity precisely so a commodity channel need not behave like an equity channel.
+
+\subsection{EUA}
+\label{sec:eua}
+
+EUA is the log-return on EU carbon allowances (\texttt{KE=F}), z-scored. It represents carbon-allowance market exposure --- a regulatory price, not a measure of policy stringency or of transition investment itself. That distinction matters for interpretation: a null EUA wedge speaks against carbon-price connectedness, not against transition relevance in general.
+
+\subsection{Policy uncertainty}
+\label{sec:policy}
+
+The Policy factor is the row mean of EPU and GCPU after $\Delta\log(x+1)$ transformation, re-standardized. Both inputs are newspaper-based uncertainty indices, so the factor is included as an observed uncertainty exposure, not as a daily structural policy-shock process. Averaging two monthly series into one daily factor dilutes --- but does not eliminate --- the twenty-day forward-fill artifact created by resampling monthly indices to business days: an artificially repeated monthly value enters the daily system as though it were twenty independently observed daily readings, and no relabeling removes that measurement weakness. The factor is therefore the least cleanly measured node in the system --- less clean than Brent, EUA, ICLN, or XLE --- and Section~\ref{sec:limitations} states this limitation directly alongside the mixed-frequency treatment that would be needed to resolve it.
+
+\subsection{ICLN}
+\label{sec:icln}
+
+ICLN is the log-return on the Global Clean Energy ETF, z-scored. It represents clean-energy equity-market exposure --- listed firms' market pricing of transition opportunity, with all the macro, financial, and sectoral components any equity index carries. It is not a pure structural green-transition shock, and we do not describe it as one.
+
+\subsection{XLE}
+\label{sec:xle}
+
+XLE is the log-return on the Energy Select SPDR, z-scored. It represents conventional-energy equity-market exposure --- the listed-firm counterpart to Brent. The ICLN-minus-XLE spread belongs to the five-factor robustness specification only; in the seven-factor primary system the two enter as separate nodes so that green and brown equity channels can differ, and they do.
+
+\subsection{Sample construction}
+\label{sec:sample}
+
+The common sample is $T=4{,}129$ business days, 2010-01-05 to 2025-10-31: the intersection of trading calendars across all thirty-eight underlying series and the equity proxies, after aligning to business days (last observation), forward-filling at most one day, and dropping remaining gaps. Rolling estimation uses 776 windows ($W=250$, step 5); one-sided kernel estimation uses 839 evaluation dates over the same span.
+
+\subsection{Transformations and standardization}
+\label{sec:transform}
+
+All price series enter as daily log-returns and all policy indices as $\Delta\log(x+1)$, each z-scored to unit variance so that the covariance entering the decomposition is scale-consistent. Parkinson range volatility is retained only descriptively. Augmented Dickey-Fuller tests reject the unit root at 1\% for every series. Bloc estimation standardizes within each estimation window; the difference from full-sample standardization is 0.02pp on the resulting TCI, so the choice does not drive any finding. All seven bloc factors are re-standardized after averaging.
+
+\input{tables/tab1}

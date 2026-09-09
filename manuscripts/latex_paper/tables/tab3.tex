@@ -1,0 +1,20 @@
+% Table 3: lower-tail directional wedges.
+
+\begin{table}[htbp]
+\centering
+\caption{Lower-tail directional wedges ($\tau=0.05$, $W=250$, $H=20$). Wedge = window mean of $\theta_{South,A}-\theta_{A,South}$ over 776 windows; CIs are percentile intervals over block-bootstrapped means. $p$ is the share of non-positive resampled means (resolution 1/1001). Estimates displayed to two decimals by truncation; calculations use unrounded values.}
+\label{tab:wedges}
+\footnotesize
+\begin{tabular}{lrccl}
+\toprule
+Source & Wedge (pp) & 95\% CI & $p$ (one-sided $H_0{:}\ {\leq}0$) & Bootstrap \\
+\midrule
+ICLN & $+2.30$ & [1.86, 2.66] & $<0.001$ & $B=1000$, block 50 \\
+XLE & $+1.94$ & [1.50, 2.39] & $<0.001$ & $B=1000$, block 50 \\
+Brent & $+0.80$ & [0.42, 1.15] & $<0.001$ & $B=1000$, block 50 \\
+North & $-0.97$ & [$-1.43$, $-0.67$] & 1.000 & $B=1000$, block 50 \\
+Policy & $-1.97$ & [$-2.47$, $-1.37$] & 1.000 & $B=1000$, block 50 \\
+EUA & $-0.28$ & [$-0.62$, 0.10] & 0.922 & $B=1000$, block 50 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,47 @@
+% Section 8: Validation and Robustness.
+
+\section{Validation and Robustness}
+\label{sec:robust}
+
+\subsection{One-sided estimation without future information}
+\label{sec:onesided}
+
+The estimated extreme-state synchronization is essentially unchanged when the estimator is restricted to observations available at or before the evaluation date. At the tail, the one-sided kernel gives 78.19 against rolling 78.16 ($-0.02$pp), on 839 evaluation dates versus 776 windows and an interior effective sample of about 132 versus 249. At the median the same comparison gives 30.16 versus 28.78 ($+1.37$pp): the median level moves somewhat under reweighting while the tail level does not, and both numbers are reported so the asymmetry is visible. Because the estimator, the weights, the effective sample, and the window count all differ across specifications, the closeness at the tail is read as robustness of the phenomenon --- computable after the evaluation-day close --- not as an estimate of any bias and not as evidence about what causes the level.
+
+\subsection{Forecast-horizon stability}
+\label{sec:horizonres}
+
+The horizon grid is $H=1$: 76.00, $H=5$: 78.07, $H=10$: 78.11, $H=20$: 78.16, $H=30$: 78.12 --- flat from $H=5$ onward. The headline tail levels are insensitive to the choice of horizon over $H=5$--$30$, which is where $H=20$ sits; the one-day response (76.00) is lower, so the plateau claim starts at $H=5$, not $H=1$. The grid covers headline levels only: it does not re-establish the tail--median spread at each horizon. Figure~\ref{fig:robust} collects the localization comparison (Section~\ref{sec:onesided}) and the horizon grid.
+
+\subsection{System dimension and the column-permuted benchmark}
+\label{sec:dimension}
+
+Raw tail levels rise with dimension --- 68.99 at $K=5$ (spread 51.95pp), 78.16 at $K=7$ (spread 49.37pp), 92.56 at $K=38$ (spread 30.07pp) --- but the interpretation of the raw level is dimension-dependent, while the excess over the empirical benchmark is comparable in structure. The column-permuted benchmark, which destroys cross-sectional dependence while preserving each series' marginal structure, gives about 60 at $K=7$ against 88.88 at $K=38$. The observed-minus-benchmark gap is therefore about 18 points at $K=7$ versus 3.67 points at $K=38$: at $K=38$ the raw level of 92.56 sits against an equal-share benchmark of 97.37\% and is difficult to interpret in isolation, while at $K=7$ the level remains readable alongside the empirical benchmark. The uniform-share benchmark, the permutation benchmark, and the bootstrap stability interval answer three different questions --- equal allocation under row normalization, dependence-free data, resampling stability --- and are never interchanged.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/Fig4_dimension}
+\caption{Observed TCI and dimension-specific benchmarks. Observed lower-tail TCI with the column-permuted benchmark (available for $K=7$ and $K=38$ only) and the dimension-specific uniform-share benchmark. $K=5$ permutation: not computed. Raw levels rise with $K$; the observed-minus-permuted gap ($\approx$18pp at $K=7$ vs 3.67pp at $K=38$) does not.}
+\label{fig:dimension}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/Fig5_robustness}
+\caption{Robustness. (A) Rolling vs one-sided localization at $\tau=0.05$ and $\tau=0.50$. (B) Horizon grid $H=1\ldots30$. The grid covers headline tail levels; it does not test the tail--median spread at each horizon.}
+\label{fig:robust}
+\end{figure}
+
+\input{tables/tab4}
+
+\subsection{Post-2021 evidence}
+\label{sec:post2021}
+
+Re-estimated over the 202 windows from 2021-01-01 onward, the lower-tail ($\tau=0.05$) directional pattern is unchanged in kind: ICLN$\to$South $+2.47$ [1.87,3.01] against $+2.30$ full-sample, XLE$\to$South $+1.75$ [1.18,2.31] against $+1.94$, Brent$\to$South $+0.73$ [0.04,1.53] against $+0.80$, while North and Policy remain without evidence for positive dominance. The positive directional estimates persist in the post-2021 subsample; with 202 windows against 776, the subsample is read as persistence, not as a structural-break test.
+
+\input{tables/tab5}
+
+\subsection{Dependence-preserving bootstrap stability}
+\label{sec:bootres}
+
+The dependence-preserving bootstrap uses 300 resamples with 250-day blocks and a step-50 evaluation grid. The resulting tail--median spread has mean 49.239 and standard deviation 1.51 percentage points, with a percentile 95\% interval of [46.22,51.99]. Fewer than one of the 301 recorded bootstrap draws produced a non-positive spread. We report this as evidence of resampling stability rather than as a null-centered hypothesis test.

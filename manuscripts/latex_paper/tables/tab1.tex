@@ -1,0 +1,25 @@
+% Table 1: factor construction.
+
+\begin{table}[htbp]
+\centering
+\caption{Factor construction ($K=7$). Sample 2010-01-05--2025-10-31, $T=4129$ common dates; $W=250$, step 5, 776 windows; $H=20$, one lag, intercept.}
+\label{tab:construct}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l p{4.4cm} l l l}
+\toprule
+Factor & Construction & Role & Frequency & Standardization \\
+\midrule
+North FX & Mean of 7 G10 log-returns & Candidate source & Daily & z-scored, re-standardized \\
+& (EUR, GBP, JPY, AUD, CAD, CHF, SEK) & & & \\
+South FX & Mean of 7 EM log-returns & Receiver & Daily & z-scored, re-standardized \\
+& (BRL, MXN, ZAR, TRY, KRW, INR, PLN) & & & \\
+Brent & \texttt{BZ=F} log-return & Transmitter & Daily & z-scored \\
+EUA & \texttt{KE=F} log-return & Transmitter & Daily & z-scored \\
+Policy & Mean of EPU, GCPU after $\Delta\log(x+1)$ & Transmitter & Monthly $\to$ & re-standardized \\
+& & (weakest-measured) & daily ffill & \\
+ICLN & Global Clean Energy ETF log-return & Transmitter & Daily & z-scored \\
+XLE & Energy SPDR log-return & Transmitter & Daily & z-scored \\
+\bottomrule
+\end{tabular}
+\end{table}

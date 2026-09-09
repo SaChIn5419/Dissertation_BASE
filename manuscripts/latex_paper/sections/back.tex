@@ -1,0 +1,48 @@
+% Sections 9-10: Economic Interpretation and Discussion; Conclusion.
+
+\section{Economic Interpretation and Discussion}
+\label{sec:discuss}
+
+\subsection{What extreme-state synchronization means}
+\label{sec:meaningsync}
+
+Lower cross-market dependence at the conditional median ($\TCI\approx28.8$) contrasts with extreme-state synchronization ($\TCI\approx77$--$78$): the dependence architecture changes substantially across the conditional distribution. That contrast is a measurement statement about forecast-error dependence at different quantiles --- it establishes that average-state estimates understate extreme-state dependence, not why synchronization rises in the tails.
+
+\subsection{Why the observed symmetry matters}
+\label{sec:symmetry}
+
+Both adverse ($\tau=0.05$) and favorable ($\tau=0.95$) extremes generate synchronized behavior: the empirical pattern $78.16\approx77.12$ indicates that the observed elevation is not confined to the lower conditional tail. As developed in Section~\ref{sec:shape}, the 1.04pp gap is an order of magnitude smaller than the $\sim$49pp elevation --- a descriptive comparison, not a tested equality --- so the interesting economic fact is the two-sided elevation itself rather than either tail alone.
+
+\subsection{Why high TCI does not imply one dominant transmitter}
+\label{sec:notransmitter}
+
+High system-wide synchronization does not imply a dominant directional source. The lower-tail ($\tau=0.05$) wedges show selective direction: clean-energy equity, conventional-energy equity, and Brent exhibit positive directional connectedness toward South, while North, Policy, and EUA show no evidence for positive dominance. System-wide elevation and directional concentration are logically independent outcomes, and here they point in different directions.
+
+\subsection{Energy and transition-market implications}
+\label{sec:energyimpl}
+
+Clean-energy equity-market exposure (ICLN) $+2.30$ [1.86,2.66] $p<0.001$ ($B=1000$) and conventional-energy equity-market exposure (XLE) $+1.94$ [1.50,2.39] $p<0.001$ ($B=1000$) exhibit positive directional connectedness toward South. Within this specification, the estimated ICLN$\to$South directional connectedness is larger than the estimated EUA$\to$South wedge $-0.28$ [$-0.62$,0.10] $p=0.922$. That ordering is specification-dependent --- it does not establish that clean-energy equity markets are intrinsically more informative about transition dynamics than carbon prices.
+
+\subsection{Implications for emerging-market risk monitoring}
+\label{sec:riskmon}
+
+A central-state connectedness measure (28.78) substantially understates the degree of cross-market dependence observed in extreme states (77-78) by about fifty points of the TCI scale. This pattern has potential implications for stress testing, hedge design, and risk monitoring. The statistic can be computed on contemporaneously available and historical observations only (78.19 one-sided, horizon-stable); monitoring use beyond that computation is a hypothesis, not a tested application, and no hedging claim is made without a portfolio experiment.
+
+\subsection{What the evidence does not establish}
+\label{sec:notestab}
+
+The analysis does not identify a causal effect from North FX or policy uncertainty to South FX. It does not provide a EUR-numeraire robustness check, a mixed-frequency mapping of an externally identified shock series, or any out-of-sample evaluation. Each of these is a genuinely future analysis, and the corresponding claims are absent from Sections~\ref{sec:results}--\ref{sec:robust} by design rather than by oversight.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+What the design identifies is conditional forecast-error dependence across quantiles, and its directional asymmetries under the stated specification. What it does not identify is structural causality: all directional statements are order-invariant generalized net spillovers. The seven-factor aggregation buys tail information per node at the cost of within-bloc heterogeneity; absolute tail information remains thin (2.71 per node at $K=7$) and the 202-window post-2021 subsample limits what persistence can show. All FX enter in US-dollar denomination, so a common-dollar floor conditions the bloc means. The Policy factor --- monthly newspaper indices carried forward across business days --- is the weakest-measured node, with the interpretive consequence developed in Section~\ref{sec:selective}. Resolving these weaknesses would require a EUR-numeraire re-estimation, a mixed-frequency mapping of an externally identified shock series for the Policy node, a formal symmetry test, and a null-centered bootstrap for the spread; each is future work, and the corresponding claims are absent from Sections~\ref{sec:results}--\ref{sec:robust} by design.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+On a daily seven-factor system, total connectedness is 28.78\% at the conditional median against 78.16\% at $\tau=0.05$ and 77.12\% at $\tau=0.95$: a lower-tail--median spread of 49.37pp that is highly stable under dependence-preserving block resampling (mean 49.239, SD 1.51, 95\% CI [46.22,51.99], fewer than 1 in 301 resamples non-positive). The two tails are numerically close (1.04pp apart, an order of magnitude smaller than the elevation), a descriptive similarity that is not formally tested. The headline tail levels are insensitive to the horizon over $H=5$--$30$ and essentially unchanged under one-sided estimation (78.19 vs 78.16).
+
+That system-wide elevation does not concentrate in a single direction. At the lower tail ($\tau=0.05$), clean-energy equity (ICLN $+2.30$ [1.86,2.66]), conventional-energy equity (XLE $+1.94$ [1.50,2.39]), and Brent ($+0.80$ [0.42,1.15]) exhibit positive directional connectedness toward South, persisting in the post-2021 subsample, while the North ($-0.97$) and Policy ($-1.97$) wedges show no evidence for positive dominance and carbon allowances ($-0.28$) show none. The Policy result is qualified by its measurement: the weakest-measured node, built from monthly indices carried forward across business days, cannot support claims about policy transmission in either direction.
+
+Methodologically, the paper's lesson is that raw connectedness levels cannot be read without their measurement context: the uniform-share benchmark moves with dimension (85.71\% at $K=7$ versus 97.37\% at $K=38$), effective tail information per node is thin at every $K$ and only comparatively better in the bloc system, and the statistic is computable on information through the evaluation-day close without being a tested monitoring tool. The natural research agenda follows directly: a EUR-numeraire re-estimation to address dollar denomination, a mixed-frequency mapping of an externally identified shock series for the Policy node, a formal symmetry test, and a null-centered bootstrap for the spread.

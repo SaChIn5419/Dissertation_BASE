@@ -1,0 +1,126 @@
+% Sections 5-6: Quantile Connectedness Framework; Empirical Design.
+
+\section{Quantile Connectedness Framework}
+\label{sec:methods}
+
+\subsection{Conditional quantile VAR}
+\label{sec:qvar}
+
+The system at each quantile is a first-order vector autoregression with quantile-specific coefficients:
+\begin{equation}
+\label{eq:qvar}
+y_t = c(\tau) + \Phi(\tau) y_{t-1} + \varepsilon_t(\tau),
+\end{equation}
+with the equation-level conditional quantile restriction
+\begin{equation}
+\label{eq:qrest}
+Q_\tau(y_{i,t}\mid y_{t-1}) = c_i(\tau) + \phi_i(\tau)'y_{t-1}\qquad\text{for each $i$}.
+\end{equation}
+That is, $\phi_i(\tau)$ describes how yesterday's vector shifts variable $i$'s conditional quantile --- not the conditional mean, and not a multivariate vector quantile, since the $K$ equations are estimated separately. The lag length is one throughout. The only formal lag selection on record is a least-squares mean-VAR on the full-sample thirty-eight-variable extended panel ($T=4193$), where the Schwarz criterion selects one lag, Akaike four, and Hannan-Quinn two. That selection is a mean-VAR result on the extended panel --- not a quantile or bloc-panel criterion --- so the basis is stated exactly: one lag is imposed across all quantiles and windows as a parsimonious baseline that keeps the rolling tail estimation feasible --- the primary justification. It is consistent with, but not established by, the Schwarz-preferred order of the mean-VAR selection, which cannot determine the lag structure of a $K=7$ quantile VAR. Four lags remain a planned (not executed) sensitivity.
+
+\subsection{Quantile regression objective}
+\label{sec:qrobj}
+
+Each row of $\Phi(\tau)$ comes from a separate quantile regression \citep{koenker1978regression}. For equation $i$,
+\begin{equation}
+\label{eq:qr}
+\hat\beta(\tau) = \arg\min_\beta \sum_t \rho_\tau(y_{i,t} - x_{t-1}'\beta),
+\end{equation}
+with the check function $\rho_\tau(u) = u(\tau - 1_{\{u<0\}})$ and first-order condition $\sum_t x_{t-1} \psi_\tau(y_{i,t} - x_{t-1}'\beta) = 0$ for $\psi_\tau(u) = \tau - 1_{\{u<0\}}$. Here $\tau=0.05$ indexes the lower-tail state of the conditional return distribution --- the adverb matters: it is the fifth percentile of each variable's conditional distribution given yesterday, not a joint event in which all seven variables simultaneously occupy their fifth percentiles. The $\tau=0.95$ object is defined symmetrically as the upper-tail conditional state.
+
+\subsection{QVAR representation}
+\label{sec:qvarrep}
+
+$\Phi(\tau)$ is $K\times K$ with an intercept vector, estimated equation by equation at each window. The baseline uses one lag and an $H=20$ horizon; the horizon is examined in Section~\ref{sec:robust}, while the one-lag structure is retained as a parsimonious baseline and remains a deferred sensitivity.
+
+\subsection{Moving-average representation}
+\label{sec:ma}
+
+Iterating the VAR(1) gives the moving-average representation with $\Psi_0 = I$ and $\Psi_h = \Psi_{h-1}\Phi$ for $h \geq 1$,
+\begin{equation}
+\label{eq:ma}
+y_{t+h} - E_{t}y_{t+h} = \sum_{s=0}^{h-1}\Psi_s \varepsilon_{t+h-s},
+\end{equation}
+so that the $h$-step forecast error is a weighted sum of the intervening innovations with weights $\Psi$. This representation is exact for the estimated companion form; it inherits whatever misspecification the one-lag structure carries, which is why the lag sensitivity exists.
+
+\subsection{Generalized FEVD}
+\label{sec:gfevd}
+
+The generalized forecast-error variance decomposition \citep{pesaran1998generalized} starts from the moving-average weights and the quantile-residual second-moment matrix $\Sigma(\tau)$:
+\begin{equation}
+\label{eq:gfevd}
+\theta_{ij} = \sigma_{jj}^{-1}
+\frac{\sum_{h=0}^{H-1} (\Psi_h \Sigma)_{ij}^2}
+     {\sum_{h=0}^{H-1} \Psi_{h,i\cdot} \Sigma \Psi_{h,i\cdot}'},
+\end{equation}
+where $\Psi_{h,i\cdot}$ is row $i$. The horizon $H$ counts moving-average terms including the contemporaneous $\Psi_0 = I$, matching the implementation exactly (all five R scripts accumulate list entries $1$..$H$ holding $\Psi_0$..$\Psi_{H-1}$). The numerator captures the contribution of shocks associated with variable $j$ to the $H$-term forecast-error variance of variable $i$; the denominator is $i$'s total forecast-error variance. The second-moment matrix of the equation-wise quantile residuals is used as a dependence summary of the quantile fit rather than as a structural covariance matrix; the resulting generalized FEVD therefore measures forecast-error dependence rather than identified structural transmission. $\Sigma(\tau)$ is constructed directly from the equation-wise quantile residuals --- unweighted $\mathrm{crossprod(resid)}/n_{\mathrm{obs}}$ in the rolling specification, weight-weighted $\mathrm{crossprod(resid, weights\cdot resid)}$ in the kernel --- following the quantile-connectedness framework; no orthogonalization step enters at any point, which is what makes the decomposition order-invariant.
+
+\subsection{Row normalization}
+\label{sec:rownorm}
+
+Each row of $\theta$ is normalized to sum to one, $\tilde\theta_{ij} = \theta_{ij}/\sum_j \theta_{ij}$. Normalization is what makes cross-row comparison possible --- and it is what makes raw levels dimension-dependent: the uniform-share value implied by equal allocation moves with $K$, as derived next.
+
+\subsection{Total connectedness index}
+\label{sec:tci}
+
+Total connectedness is
+\begin{equation}
+\label{eq:tci}
+\TCI(\tau) = 100\cdot K^{-1} \sum_{i\neq j} \tilde\theta_{ij}.
+\end{equation}
+When all $K^2$ shares are equal ($1/K$ each, own share included), the sum over $i\neq j$ equals $K(K-1)/K$ and $\TCI = 100(1-1/K)$: 80\% at $K=5$, 85.71\% at $K=7$, 97.37\% at $K=38$. This value is a uniform-share benchmark implied by row normalization --- not the mathematical maximum, which is 100 --- and it moves mechanically with dimension. It is reported alongside every headline level for exactly that reason.
+
+\subsection{Dimension-dependent uniform-share benchmark}
+\label{sec:benchmark}
+
+The benchmark disciplines the $K=38$ comparison: 92.56\% against an equal-share benchmark of 97.37\% makes the raw level difficult to interpret in isolation, while 78.16\% against 85.71\% remains readable alongside the empirical benchmark. Whether subtracting the benchmark --- $\TCI$ minus $100(1-1/K)$ --- is the right normalization is itself unresolved, so the paper reports a second, empirical benchmark instead: the column-permuted TCI that destroys cross-sectional dependence while preserving marginals (about 60 at $K=7$ versus 88.88 at $K=38$). The two objects answer different questions --- what equal allocation would imply under row normalization versus what the data would show without dependence --- and Section~\ref{sec:permboot} keeps them separate.
+
+\subsection{Interpretation of \texorpdfstring{$\tau$}{tau}}
+\label{sec:tau}
+
+Throughout, $\tau=0.05$ denotes connectedness conditional on the lower-tail state of the conditional return distribution, and $\tau=0.95$ the upper-tail state. Neither denotes a joint percentile event for all seven variables, and neither is described as a joint crisis event.
+
+\section{Empirical Design}
+\label{sec:design}
+
+\subsection{Rolling estimation}
+\label{sec:rolling}
+
+Rolling estimation fixes $W=250$ and steps forward 5 business days at a time, giving 776 windows over the common sample. Within each window, the seven equations are estimated by quantile regression with an intercept, exactly as in Section~\ref{sec:qrobj}. The window length is a design decision: one trading year keeps timing tight at the cost of thinner tail information than a longer window would provide. A systematic window-length grid ($W=500/750/1000$) is deferred to future analysis and is not computed for the present manuscript; Section~\ref{sec:robust} examines the horizon, dimensionality, and persistence dimensions instead.
+
+\subsection{One-sided kernel estimation}
+\label{sec:kernel}
+
+One-sided kernel estimation replaces the hard window with Gaussian weights that decay with distance from the evaluation date and use only observations at or before it: $w_{t,s} \propto \exp(-(s-t)^2/2h^2)\cdot\mathbf{1}_{\{s\leq t,\ |s-t|\leq 3h\}}$ with $h=150$, normalized to sum to one. The weights enter the quantile objective directly ($\sum_s w_{t,s} \rho_\tau$), so nearby past observations dominate the fit and distant ones fade smoothly. Effective sample is about 132 observations in the interior, versus 264 for the two-sided variant retained in the appendix --- and the headline comparison is essentially unchanged either way (78.19\% one-sided versus 78.16\% rolling at the tail). The estimator, the weights, the effective sample, and the window count (839 evaluation dates versus 776 windows) all differ across specifications, so the closeness is reported as robustness of the phenomenon, not as an estimate of any bias. Timing convention: the one-sided estimate at $t$ uses regressors through $\mathrm{data}[t]$ for $Y=\mathrm{data}[t+1]$, so it is computable after the close on day $t$. The one-sided result is a real-time feasibility check, not stronger statistical evidence: its effective tail information is thinner ($\approx$0.9 per node), and the result is the stability of the point estimate despite the different weighting scheme.
+
+\subsection{Forecast horizon}
+\label{sec:horizon}
+
+The forecast horizon is $H=20$ throughout the main results, with $H=1$, $5$, $10$, and $30$ examined as sensitivity. $H=20$ lies on a broad empirical plateau --- estimates are essentially unchanged from $H=5$ through $H=30$ --- and the headline tail levels are insensitive to the choice of horizon over that range.
+
+\subsection{Effective sample size diagnostic}
+\label{sec:ess}
+
+Effective sample size is $\ESS = 1/\sum w^2$ for weighted estimation ($\ESS = n_{\mathrm{obs}} = 249$ for the uniform rolling window; about 132 in the interior for the one-sided kernel). $\ESS/K$ is reported in every table as an effective-sample-per-node diagnostic --- not as proof of tail adequacy. At $\tau=0.05$ the actual tail information is thinner than $\ESS/K$ alone suggests: a rough $\tau\cdot\ESS$ expectation gives about 12.5 below-plane observations per window overall, or roughly 1.8 per node at $K=7$ (about 0.9 per node for the one-sided kernel at $\ESS\approx132$), versus roughly 0.3 per node at $K=38$. The measured counterpart points the same way: the recorded diagnostics give a mean below-plane count of 19.0 per window at $K=38$ and $W=250$ (0.50 per node, verdict THIN), extrapolating to 2.71 per node at $K=7$ and 3.8 at $K=5$ under the assumption of a comparable below-plane count. Both the rough expectation and the recorded count agree that absolute tail information remains thin at every $K$ --- the paper's claim is comparative (bloc $\gg$ thirty-eight-variable system), and no published threshold certifies adequacy at any cutoff.
+
+\subsection{Directional wedges}
+\label{sec:wedges}
+
+The directional wedge for source $A$ into South is $W_{A\to South} = \theta_{South,A} - \theta_{A,South}$: the asymmetry between what South receives from $A$ and what $A$ receives from South. Inference is one-sided by construction --- $H_0{:}\ E(W) \leq 0$ against $E(W) > 0$ --- using block-bootstrapped means of the wedge time series (block length 50, $B=1000$, so an all-positive resample history corresponds to fewer than 1 in 1,001). A negative estimate with $p=1.000$ is therefore not a contradiction: $p=1.000$ states there is no evidence for positive dominance, while a confidence interval entirely below zero indicates stronger reverse asymmetry in this specification. All wedges are order-invariant net spillover estimates from the generalized decomposition --- no Cholesky ordering enters the computation at any point, as verified across all five R scripts --- and they are not identified structural effects.
+
+Directional wedges are evaluated at the lower conditional tail, $\tau=0.05$, using the same $W=250$, $H=20$ rolling specification as the headline smile: for each of the 776 windows the window GFEVD gives $W_{A\to South}$, the reported estimate is the mean over windows, and inference comes from block-bootstrapping the resulting wedge time series (block length 50, $B=1000$, seed 42). The post-2021 split re-estimates the same mean over the 202 windows from 2021-01-01 onward.
+
+\subsection{Bootstrap stability}
+\label{sec:bootstab}
+
+For the tail--median spread $S = \TCI_{0.05} - \TCI_{0.50}$, the paper resamples 250-day blocks with replacement from the observed sample and recomputes both tail and median connectedness on each resample, using a coarser evaluation grid for computational tractability (77 evaluation dates at step 50, versus 776 in the full run). What the blocks preserve is local serial dependence through resampling --- not the five-day estimation overlap of the full grid. The percentile interval over $S^*$ is reported as a stability statement: the spread is highly stable under dependence-preserving resampling. With $B=300$, fewer than 1 in 301 resamples produced a non-positive spread; this is a resolution statement about the resampling history, not a null-centered hypothesis test, and it is reported as such.
+
+\subsection{Column-permutation benchmark}
+\label{sec:permboot}
+
+Separately, a column-permuted benchmark destroys cross-sectional dependence while preserving each series' marginal structure, then recomputes connectedness at each quantile (about 60 at $K=7$ versus 88.88 at $K=38$). The observed lower-tail levels sit about 18 points above that benchmark at $K=7$, versus 3.67 points at $K=38$. This is an empirical benchmark for what the data would show without contemporaneous dependence --- a different object from both the uniform-share benchmark and the bootstrap stability interval, and the three are never interchanged.
+
+\subsection{Sensitivity design}
+\label{sec:sensdesign}
+
+System dimension and row normalization are examined in the present manuscript. Window length beyond the baseline $W=250$, alternative temporal treatment of the Policy factor, and EUR-numeraire re-estimation are flagged as further analyses and are not computed for the present manuscript.
